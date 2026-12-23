@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SLEEP WITH SON — มานอนกับพี่สน (`SON WELLNESS`)
 
-## Getting Started
+Flagship luxury sleep wellness web experience for **Son Yuke Songpaisan** (`@sonyuke`), uniting the **10-Pillar SON Sleep Method**, 5-star hotel ballroom deep rest events, and **SON Sleep AI** (powered by WOBR AI & DEEP PEACE).
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Trilingual Experience (`TH` / `EN` / `中文`):** Instant switching between Thai (*มานอนกับพี่สน*), English (*Sleep with Son*), and Chinese (*与SON一起好好睡*).
+- **10-Pillar SON Sleep Method Explorer:** Interactive curriculum overview across Sleep Science, Breathwork, Sound Relaxation, Sleep Meditation, Sleep Yoga, Aromatherapy, Self-Massage, Sleep Nutrition, Sleep Environment, and Sleep Tech/AI.
+- **4-Hour Immersive Event Schedule (`13:00 – 17:00`):** Full ballroom itinerary highlighting the `16:20` collective Deep Rest climax.
+- **Interactive SON Sleep AI Sanctuary:**
+  - Live **4-7-8 Guided Breathwork Pacer** with smooth visual cadence and cycle counter.
+  - **1-Minute Sleep Readiness Assessment Quiz** with personalized recommendations.
+  - **SON Sleep AI App Concept Showcase** (Score 84, 7h 42m, 58 bpm, Awake/REM/Light/Deep stages).
+- **Packages & Pre-Registration:** Flagship passes (`฿4,590` / `฿39,900` / `฿59,000`) plus expandable 8-tier full program menu and interactive Waitlist / Sponsor inquiry modal.
+- **Unlisted Executive Pitch Deck (`/pitch`):** Separate `noindex` route featuring a live **Event Revenue & Margin Calculator**, **SON WELLNESS Business Ecosystem SVG**, **90-Day Launch Plan**, and **12 Sponsor Categories**.
+
+## Routes
+
+| Route | Audience | Purpose |
+| :--- | :--- | :--- |
+| `/` | Public guests, fans & sponsors | Flagship luxury wellness landing page & priority registration |
+| `/pitch` | Executive team, Son & partners | Unlisted business model calculator, 90-day roadmap & sponsor pitch |
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── globals.css          # Nocturnal sanctuary design tokens & responsive CSS
+│   ├── layout.tsx           # Root layout, Google Fonts & OpenGraph metadata
+│   ├── page.tsx             # Public landing page (/)
+│   └── pitch/page.tsx       # Unlisted executive pitch page (/pitch)
+├── components/              # Modular UI & interactive client components
+└── data/                    # Trilingual copy, 10 pillars, packages & pitch data
+public/images/               # Editorial imagery & portraits (easy 1-file swap)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Swapping Official Portraits
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To replace the hero or meditation portrait with raw official photos from `@sonyuke`:
+- Replace `public/images/son-portrait.jpg` (3:4 portrait)
+- Replace `public/images/son-breathwork.jpg` (4:3 landscape)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Running Locally & Deploying to Vercel
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To deploy on **Vercel** without purchasing a custom domain:
+1. Sign in at [vercel.com](https://vercel.com) with GitHub (`HOFFMANCORE`).
+2. Click **Add New → Project** and import `HOFFMANCORE/sleep-with-son`.
+3. Click **Deploy** — Vercel builds Next.js automatically and provides a live `*.vercel.app` URL (and auto-redeploys on every `git push`).
