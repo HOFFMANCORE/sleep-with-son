@@ -79,10 +79,12 @@ export default function PackagesPageClient() {
             <p className="section-lead">{p.lead}</p>
 
             {/* Modular Tabs so users never face a cluttered mile-long page */}
-            <div className="mode-pill-row" style={{ marginTop: "1.5rem", marginBottom: 0 }}>
+            <div className="mode-pill-row" role="tablist" style={{ marginTop: "1.5rem", marginBottom: 0 }}>
               <button
                 id="pkg-tab-passes"
                 type="button"
+                role="tab"
+                aria-selected={activeTab === "passes"}
                 className={`mode-pill ${activeTab === "passes" ? "active" : ""}`}
                 onClick={() => setActiveTab("passes")}
               >
@@ -91,6 +93,8 @@ export default function PackagesPageClient() {
               <button
                 id="pkg-tab-tiers"
                 type="button"
+                role="tab"
+                aria-selected={activeTab === "tiers"}
                 className={`mode-pill ${activeTab === "tiers" ? "active" : ""}`}
                 onClick={() => setActiveTab("tiers")}
               >
@@ -99,6 +103,8 @@ export default function PackagesPageClient() {
               <button
                 id="pkg-tab-collection"
                 type="button"
+                role="tab"
+                aria-selected={activeTab === "collection"}
                 className={`mode-pill ${activeTab === "collection" ? "active" : ""}`}
                 onClick={() => setActiveTab("collection")}
               >

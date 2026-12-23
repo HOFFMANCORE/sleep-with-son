@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeft, ChevronRight, Home } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import type { Locale } from "@/data/translations";
@@ -29,8 +30,13 @@ export default function PageNavBar({
   fallbackHref = "/",
 }: PageNavBarProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const { locale } = useLocale();
   const l = LABELS[locale];
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [pathname]);
 
   const handleBack = () => {
     if (typeof window !== "undefined" && window.history.length > 1) {

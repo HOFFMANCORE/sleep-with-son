@@ -2171,10 +2171,11 @@ img {
    Shared Subpage Back / Home Navigation Bar & Mobile Return Dock
    ========================================================================== */
 .subpage-nav-strip {
-  margin-top: var(--nav-height);
+  margin-top: 0;
+  padding-top: calc(var(--nav-height) + 0.72rem);
+  padding-bottom: 0.72rem;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 0.72rem 0;
 }
 
 .subpage-nav-inner {
