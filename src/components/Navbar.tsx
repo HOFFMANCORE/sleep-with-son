@@ -24,17 +24,18 @@ export default function Navbar({ onOpenReserve }: NavbarProps) {
   const t = COPY[locale].nav;
 
   const links = [
-    { href: "/", label: t.home, isRoute: true },
-    { href: "/#method", label: t.method, isRoute: false },
-    { href: "/sleep-lab", label: t.sleepLab, isRoute: true },
-    { href: "/nutrition", label: t.nutrition, isRoute: true },
-    { href: "/#packages", label: t.packages, isRoute: false },
+    { href: "/", label: t.home },
+    { href: "/method", label: t.method },
+    { href: "/experience", label: t.experience },
+    { href: "/sleep-lab", label: t.sleepLab },
+    { href: "/devices", label: t.devices },
+    { href: "/nutrition", label: t.nutrition },
+    { href: "/packages", label: t.packages },
   ];
 
-  const isActive = (href: string, isRoute: boolean) => {
-    if (!isRoute) return false;
+  const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
-    return pathname.startsWith(href);
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
@@ -51,7 +52,7 @@ export default function Navbar({ onOpenReserve }: NavbarProps) {
           <nav aria-label="Main navigation">
             <ul className="nav-links">
               {links.map((item) => {
-                const active = isActive(item.href, item.isRoute);
+                const active = isActive(item.href);
                 return (
                   <li key={item.href}>
                     <Link
@@ -106,7 +107,7 @@ export default function Navbar({ onOpenReserve }: NavbarProps) {
 
       <div className={`mobile-drawer ${menuOpen ? "open" : ""}`}>
         {links.map((item) => {
-          const active = isActive(item.href, item.isRoute);
+          const active = isActive(item.href);
           return (
             <Link
               key={item.href}

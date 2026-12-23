@@ -26,9 +26,9 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
             <p
               style={{
                 color: "var(--text-secondary)",
-                fontSize: "0.92rem",
-                marginTop: "1rem",
-                maxWidth: "380px",
+                fontSize: "0.88rem",
+                marginTop: "0.85rem",
+                maxWidth: "360px",
               }}
             >
               {t.tagline}
@@ -38,11 +38,11 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
           <div>
             <div
               style={{
-                fontSize: "0.75rem",
+                fontSize: "0.72rem",
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
                 color: "var(--gold)",
-                marginBottom: "1rem",
+                marginBottom: "0.85rem",
               }}
             >
               {t.explore}
@@ -51,8 +51,9 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
               style={{
                 listStyle: "none",
                 display: "grid",
-                gap: "0.65rem",
-                fontSize: "0.9rem",
+                gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                gap: "0.55rem 1.25rem",
+                fontSize: "0.88rem",
                 color: "var(--text-secondary)",
               }}
             >
@@ -62,8 +63,13 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/#method" className="nav-link">
+                <Link href="/method" className="nav-link">
                   {nav.method}
+                </Link>
+              </li>
+              <li>
+                <Link href="/experience" className="nav-link">
+                  {nav.experience}
                 </Link>
               </li>
               <li>
@@ -72,12 +78,17 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/devices" className="nav-link">
+                  {nav.devices}
+                </Link>
+              </li>
+              <li>
                 <Link href="/nutrition" className="nav-link">
                   {nav.nutrition}
                 </Link>
               </li>
               <li>
-                <Link href="/#packages" className="nav-link">
+                <Link href="/packages" className="nav-link">
                   {nav.packages}
                 </Link>
               </li>
@@ -87,11 +98,11 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
           <div>
             <div
               style={{
-                fontSize: "0.75rem",
+                fontSize: "0.72rem",
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
                 color: "var(--gold)",
-                marginBottom: "1rem",
+                marginBottom: "0.85rem",
               }}
             >
               {t.connect}
@@ -100,8 +111,8 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
               style={{
                 listStyle: "none",
                 display: "grid",
-                gap: "0.65rem",
-                fontSize: "0.9rem",
+                gap: "0.55rem",
+                fontSize: "0.88rem",
                 color: "var(--text-secondary)",
               }}
             >
@@ -112,7 +123,7 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
                   rel="noopener noreferrer"
                   className="nav-link"
                 >
-                  Instagram: @sonyuke
+                  Instagram · @sonyuke
                 </a>
               </li>
               <li>
@@ -132,20 +143,20 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
                   rel="noopener noreferrer"
                   className="nav-link"
                 >
-                  Technology Partner: WOBR.AI
+                  Tech Partner · WOBR.AI
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <p className="disclaimer-note" style={{ marginTop: "1.75rem" }}>
+        <p className="disclaimer-note" style={{ marginTop: "1.5rem" }}>
           {t.disclaimer}
         </p>
 
         <div className="footer-bottom">
           <span>{t.copyright}</span>
-          <span>Bangkok · Phuket · Samui · Chiang Mai · Hua Hin</span>
+          <span>Bangkok · Phuket · Samui · Chiang Mai</span>
         </div>
       </div>
     </footer>
