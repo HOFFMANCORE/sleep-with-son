@@ -5,6 +5,7 @@ export type FoodCategory = "boost" | "drink" | "avoid";
 export interface NutritionItem {
   id: string;
   category: FoodCategory;
+  image: string;
   name: Record<Locale, string>;
   compound: Record<Locale, string>;
   timing: Record<Locale, string>;
@@ -15,6 +16,7 @@ export const SLEEP_NUTRITION_ITEMS: NutritionItem[] = [
   {
     id: "kiwi",
     category: "boost",
+    image: "/images/nutrition/kiwi.webp",
     name: { th: "กีวีสด (1–2 ผล)", en: "Fresh Kiwi (1–2 fruits)", zh: "新鲜猕猴桃（1–2 颗）" },
     compound: { th: "Serotonin & Antioxidants", en: "Serotonin & Antioxidants", zh: "血清素与抗氧化物" },
     timing: { th: "1 ชม. ก่อนนอน", en: "1 hr before bed", zh: "睡前 1 小时" },
@@ -27,6 +29,7 @@ export const SLEEP_NUTRITION_ITEMS: NutritionItem[] = [
   {
     id: "almonds",
     category: "boost",
+    image: "/images/nutrition/almonds.webp",
     name: { th: "อัลมอนด์ / วอลนัต (1 กำมือเล็ก)", en: "Almonds & Walnuts (small handful)", zh: "杏仁与核桃（一小把）" },
     compound: { th: "Magnesium & Natural Melatonin", en: "Magnesium & Natural Melatonin", zh: "镁元素与天然褪黑素" },
     timing: { th: "1.5–2 ชม. ก่อนนอน", en: "1.5–2 hrs before bed", zh: "睡前 1.5–2 小时" },
@@ -39,6 +42,7 @@ export const SLEEP_NUTRITION_ITEMS: NutritionItem[] = [
   {
     id: "banana",
     category: "boost",
+    image: "/images/nutrition/banana.webp",
     name: { th: "กล้วยหอม / ข้าวโอ๊ตอุ่น", en: "Banana & Warm Oats", zh: "香蕉与温热燕麦" },
     compound: { th: "Tryptophan, Potassium & B6", en: "Tryptophan, Potassium & B6", zh: "色氨酸、钾与维生素 B6" },
     timing: { th: "1.5–2 ชม. ก่อนนอน", en: "1.5–2 hrs before bed", zh: "睡前 1.5–2 小时" },
@@ -51,6 +55,7 @@ export const SLEEP_NUTRITION_ITEMS: NutritionItem[] = [
   {
     id: "salmon",
     category: "boost",
+    image: "/images/nutrition/salmon.webp",
     name: { th: "ปลาแซลมอน / ปลาทะเลน้ำลึก (มื้อเย็น)", en: "Salmon / Fatty Fish (Dinner)", zh: "三文鱼 / 深海鱼（晚餐）" },
     compound: { th: "Omega-3 & Vitamin D", en: "Omega-3 & Vitamin D", zh: "Omega-3 与维生素 D" },
     timing: { th: "มื้อเย็น (3+ ชม. ก่อนนอน)", en: "Dinner (3+ hrs before bed)", zh: "晚餐（睡前 3 小时以上）" },
@@ -63,6 +68,7 @@ export const SLEEP_NUTRITION_ITEMS: NutritionItem[] = [
   {
     id: "chamomile",
     category: "drink",
+    image: "/images/nutrition/chamomile.webp",
     name: { th: "ชาคาโมมายล์อุ่น (ปลอดคาเฟอีน)", en: "Warm Chamomile Tea (Caffeine-Free)", zh: "温热洋甘菊茶（无咖啡因）" },
     compound: { th: "Apigenin", en: "Apigenin", zh: "芹菜素（Apigenin）" },
     timing: { th: "45–60 นาทีก่อนนอน", en: "45–60 min before bed", zh: "睡前 45–60 分钟" },
@@ -75,6 +81,7 @@ export const SLEEP_NUTRITION_ITEMS: NutritionItem[] = [
   {
     id: "tart-cherry",
     category: "drink",
+    image: "/images/nutrition/tart-cherry.webp",
     name: { th: "น้ำเชอร์รี่ทาร์ตไม่เติมน้ำตาล", en: "Unsweetened Tart Cherry Juice", zh: "无糖酸樱桃汁" },
     compound: { th: "Phyto-Melatonin", en: "Phyto-Melatonin", zh: "植物褪黑素" },
     timing: { th: "1 ชม. ก่อนนอน", en: "1 hr before bed", zh: "睡前 1 小时" },
@@ -87,6 +94,7 @@ export const SLEEP_NUTRITION_ITEMS: NutritionItem[] = [
   {
     id: "warm-milk",
     category: "drink",
+    image: "/images/nutrition/warm-milk.webp",
     name: { th: "นมอุ่น / นมโอ๊ตอุ่นไม่หวาน", en: "Warm Milk or Unsweetened Oat Milk", zh: "温牛奶 / 无糖温燕麦奶" },
     compound: { th: "Tryptophan & Calcium", en: "Tryptophan & Calcium", zh: "色氨酸与钙质" },
     timing: { th: "60 นาทีก่อนนอน", en: "60 min before bed", zh: "睡前 60 分钟" },
@@ -99,9 +107,10 @@ export const SLEEP_NUTRITION_ITEMS: NutritionItem[] = [
   {
     id: "caffeine",
     category: "avoid",
+    image: "/images/nutrition/caffeine.webp",
     name: { th: "กาแฟ / ชาเขียว / ชานมช่วงบ่ายแก่", en: "Late-Afternoon Coffee & Matcha", zh: "午后咖啡、抹茶与奶茶" },
     compound: { th: "Caffeine (Half-life 5–8 ชม.)", en: "Caffeine (5–8 hr half-life)", zh: "咖啡因（半衰期 5–8 小时）" },
-    timing: { th: "ควรหยุดอย่างน้อย 8 ชม. ก่อนนอน", en: "Cut off 8+ hrs before bed", zh: "建议睡前 8 小时停饮" },
+    timing: { th: "หยุดอย่างน้อย 8 ชม. ก่อนนอน", en: "Cut off 8+ hrs before bed", zh: "建议睡前 8 小时停饮" },
     benefit: {
       th: "แม้จะหลับได้แต่คาเฟอีนที่ตกค้างจะลดสัดส่วน Deep Sleep ทำให้ตื่นมาไม่สดชื่น",
       en: "Even if you fall asleep, residual caffeine quietly reduces Deep Sleep quality.",
@@ -111,9 +120,10 @@ export const SLEEP_NUTRITION_ITEMS: NutritionItem[] = [
   {
     id: "alcohol",
     category: "avoid",
+    image: "/images/nutrition/alcohol.webp",
     name: { th: "แอลกอฮอล์ก่อนเข้านอน (Nightcap)", en: "Late-Night Alcohol", zh: "睡前饮酒" },
     compound: { th: "REM Suppressor", en: "REM Sleep Disruptor", zh: "抑制 REM 周期" },
-    timing: { th: "ควรเว้น 3–4 ชม. ก่อนนอน", en: "Avoid 3–4 hrs before bed", zh: "建议睡前 3–4 小时避免" },
+    timing: { th: "เว้น 3–4 ชม. ก่อนนอน", en: "Avoid 3–4 hrs before bed", zh: "建议睡前 3–4 小时避免" },
     benefit: {
       th: "อาจทำให้ง่วงเร็วช่วงแรก แต่จะทำลายช่วง REM และทำให้ตื่นกลางดึก หัวใจเต้นเร็ว",
       en: "May sedate initially, yet fragments REM sleep and elevates overnight heart rate.",
@@ -123,9 +133,10 @@ export const SLEEP_NUTRITION_ITEMS: NutritionItem[] = [
   {
     id: "heavy-spicy",
     category: "avoid",
+    image: "/images/nutrition/heavy-spicy.webp",
     name: { th: "มื้อดึกทอดมัน / อาหารรสจัด / ของหวานจัด", en: "Heavy, Spicy & High-Sugar Late Meals", zh: "高油辛辣夜宵与高糖甜品" },
     compound: { th: "Core Temp & Glucose Spike", en: "Core Temp & Glucose Spike", zh: "升高体温与血糖波动" },
-    timing: { th: "ควรจบมื้อหนัก 3 ชม. ก่อนนอน", en: "Finish heavy meals 3 hrs prior", zh: "正餐宜在睡前 3 小时结束" },
+    timing: { th: "จบมื้อหนัก 3 ชม. ก่อนนอน", en: "Finish heavy meals 3 hrs prior", zh: "正餐宜在睡前 3 小时结束" },
     benefit: {
       th: "ทำให้อุณหภูมิแกนกลางร่างกายสูงขึ้น เสี่ยงกรดไหลย้อน และรบกวนจังหวะการหลับลึก",
       en: "Raises core body temperature, triggers reflux, and keeps digestion active overnight.",

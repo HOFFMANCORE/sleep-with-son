@@ -72,8 +72,8 @@ const NUT_COPY: Record<
     titleThin: "โภชนาการและเวลาอาหาร ",
     titleBold: "เพื่อการหลับลึก",
     lead: "คำนวณเวลาหยุดคาเฟอีน–มื้อเย็นเฉพาะคุณ เลือกอาหารช่วยผ่อนคลาย และเช็กคะแนนมื้ออาหารคืนนี้ได้ทันที",
-    tabClock: "1. คำนวณเวลากิน–ดื่ม",
-    tabFoods: "2. คู่มืออาหาร & เครื่องดื่ม",
+    tabFoods: "1. คู่มืออาหาร & เครื่องดื่ม (10)",
+    tabClock: "2. คำนวณเวลากิน–ดื่ม",
     tabChecker: "3. เช็กคะแนนมื้อคืนนี้",
     bedtimeLabel: "เวลานอนเป้าหมายคืนนี้",
     bedtimeHelper: "เลื่อนเลือกได้ตั้งแต่ 20:30 น. ถึง 02:00 น.",
@@ -96,8 +96,8 @@ const NUT_COPY: Record<
     titleThin: "Sleep Nutrition & ",
     titleBold: "Evening Timing Lab",
     lead: "Calculate your caffeine & dinner cutoff clock, browse sleep-supporting foods, and score tonight’s meals.",
-    tabClock: "1. Cutoff Clock",
-    tabFoods: "2. Sleep Foods",
+    tabFoods: "1. Sleep Foods & Drinks (10)",
+    tabClock: "2. Cutoff Clock",
     tabChecker: "3. Tonight’s Score",
     bedtimeLabel: "Target Bedtime Tonight",
     bedtimeHelper: "Adjustable from 20:30 to 02:00",
@@ -120,8 +120,8 @@ const NUT_COPY: Record<
     titleThin: "助眠营养与 ",
     titleBold: "晚间饮食节律",
     lead: "测算您的咖啡因与晚餐截止时间、探索助眠食材，并实时评估今晚饮食得分。",
-    tabClock: "1. 截止时间计算器",
-    tabFoods: "2. 助眠食材库",
+    tabFoods: "1. 助眠食材与饮品 (10)",
+    tabClock: "2. 截止时间计算器",
     tabChecker: "3. 今晚饮食评分",
     bedtimeLabel: "今晚目标入睡时间",
     bedtimeHelper: "调节范围：20:30 至 02:00",
@@ -144,7 +144,7 @@ export default function NutritionLabClient() {
   const { locale } = useLocale();
   const c = NUT_COPY[locale];
 
-  const [activeTab, setActiveTab] = useState<NutTab>("clock");
+  const [activeTab, setActiveTab] = useState<NutTab>("foods");
   const [bedtimeMins, setBedtimeMins] = useState(23 * 60);
   const [filter, setFilter] = useState<FilterCategory>("all");
   const [checkedMeals, setCheckedMeals] = useState<string[]>([
@@ -325,17 +325,6 @@ export default function NutritionLabClient() {
           <div className="container">
             <div className="mode-pill-row" role="tablist" style={{ marginBottom: "1.75rem" }}>
               <button
-                id="nut-tab-clock"
-                type="button"
-                role="tab"
-                aria-selected={activeTab === "clock"}
-                className={`mode-pill ${activeTab === "clock" ? "active" : ""}`}
-                onClick={() => setActiveTab("clock")}
-              >
-                <Clock size={14} />
-                {c.tabClock}
-              </button>
-              <button
                 id="nut-tab-foods"
                 type="button"
                 role="tab"
@@ -345,6 +334,17 @@ export default function NutritionLabClient() {
               >
                 <Utensils size={14} />
                 {c.tabFoods}
+              </button>
+              <button
+                id="nut-tab-clock"
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "clock"}
+                className={`mode-pill ${activeTab === "clock" ? "active" : ""}`}
+                onClick={() => setActiveTab("clock")}
+              >
+                <Clock size={14} />
+                {c.tabClock}
               </button>
               <button
                 id="nut-tab-checker"
@@ -474,22 +474,33 @@ export default function NutritionLabClient() {
                     return (
                       <article
                         key={item.id}
+                        id={`food-card-${item.id}`}
                         className={`food-card ${item.category === "avoid" ? "avoid" : ""}`}
                       >
-                        <div>
-                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
-                            <span className={`food-badge ${item.category}`}>{badgeText}</span>
-                            <span style={{ fontSize: "0.76rem", color: "var(--gold)", fontWeight: 500 }}>
-                              {item.timing[locale]}
-                            </span>
-                          </div>
-                          <h3 style={{ fontSize: "1.08rem", fontWeight: 600, color: "var(--text-primary)", marginTop: "0.7rem" }}>
+                        <div className="food-card-photo">
+                          <Image
+                            src={item.image}
+                            alt={item.name[locale]}
+                            fill
+                            loading="eager"
+                            sizes="(max-width: 820px) 100vw, (max-width: 1024px) 50vw, 390px"
+                          />
+                          <span className={`food-badge ${item.category} food-card-overlay-badge`}>
+                            {badgeText}
+                          </span>
+                          <span className="food-card-timing-pill">
+                            {item.timing[locale]}
+                          </span>
+                        </div>
+
+                        <div className="food-card-body">
+                          <h3 style={{ fontSize: "1.06rem", fontWeight: 600, color: "var(--text-primary)", lineHeight: 1.3 }}>
                             {item.name[locale]}
                           </h3>
-                          <div style={{ fontSize: "0.78rem", color: "var(--gold-light)", marginTop: "0.18rem", fontWeight: 500 }}>
+                          <div style={{ fontSize: "0.78rem", color: "var(--gold-light)", marginTop: "0.22rem", fontWeight: 500 }}>
                             {item.compound[locale]}
                           </div>
-                          <p style={{ fontSize: "0.86rem", color: "var(--text-secondary)", marginTop: "0.5rem", lineHeight: 1.65 }}>
+                          <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", marginTop: "0.48rem", lineHeight: 1.62 }}>
                             {item.benefit[locale]}
                           </p>
                         </div>

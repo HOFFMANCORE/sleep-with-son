@@ -2084,8 +2084,8 @@ img {
 
 .food-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
   margin-top: 1.5rem;
 }
 
@@ -2093,42 +2093,104 @@ img {
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1.35rem;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.75rem;
+  transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+
+.food-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-gold);
 }
 
 .food-card.avoid {
-  border-color: rgba(184, 126, 102, 0.32);
-  background: rgba(184, 126, 102, 0.05);
+  border-color: rgba(184, 126, 102, 0.34);
+  background: linear-gradient(180deg, rgba(184, 126, 102, 0.06) 0%, var(--bg-elevated) 100%);
+}
+
+.food-card-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg-warm);
+}
+
+.food-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.food-card:hover .food-card-photo img {
+  transform: scale(1.04);
+}
+
+.food-card-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 11, 13, 0.35) 0%, transparent 45%, rgba(10, 11, 13, 0.45) 100%);
+  pointer-events: none;
+}
+
+.food-card-overlay-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+}
+
+.food-card-timing-pill {
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.75rem;
+  z-index: 2;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: rgba(10, 11, 13, 0.84);
+  border: 1px solid rgba(201, 168, 106, 0.28);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--gold-light);
+}
+
+.food-card-body {
+  padding: 1.15rem 1.25rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .food-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.22rem 0.62rem;
+  padding: 0.24rem 0.65rem;
   border-radius: var(--radius-sm);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   width: fit-content;
+  backdrop-filter: blur(10px);
 }
 
 .food-badge.boost {
-  background: var(--sage-dim);
-  color: var(--sage);
+  background: rgba(18, 28, 22, 0.86);
+  border: 1px solid rgba(138, 163, 146, 0.45);
+  color: #a8c7b2;
 }
 
 .food-badge.drink {
-  background: var(--gold-dim);
+  background: rgba(28, 23, 15, 0.86);
+  border: 1px solid rgba(201, 168, 106, 0.48);
   color: var(--gold-light);
 }
 
 .food-badge.avoid {
-  background: rgba(184, 126, 102, 0.16);
-  color: #dfa28b;
+  background: rgba(34, 20, 16, 0.88);
+  border: 1px solid rgba(184, 126, 102, 0.5);
+  color: #e6ac95;
 }
 
 .meal-check-grid {
@@ -2857,7 +2919,8 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .portal-grid {
+  .portal-grid,
+  .food-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
