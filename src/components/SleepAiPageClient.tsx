@@ -289,9 +289,323 @@ const ROUTINE_PRESETS: Record<
 
 const SOUND_TRACKS: { id: SoundTrack; label: Record<Locale, string>; sub: string }[] = [
   { id: "tibetan", label: { th: "ขันทิเบตบำบัด", en: "Tibetan Bowl Drone", zh: "喜马拉雅颂钵" }, sub: "216 Hz Harmonic" },
-  { id: "rain", label: { th: "เสียงฝนยามค่ำ", en: "Soft Night Rain", zh: "夜间轻雨声" }, sub: "Warm Pink Filter" },
+  { id: "rain", label: { th: "เสียงฝนยามค่ำ", en: "Soft Night Rain", zh: "夜间轻雨声" }, sub: "Natural Rainfall & Drops" },
   { id: "theta", label: { th: "คลื่น Theta หลับลึก", en: "Deep Theta Pulse", zh: "Theta 深睡波" }, sub: "Calm Ambient Hum" },
 ];
+
+function createRainRng(initialSeed: number): () => number {
+  let seed = initialSeed;
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+}
+
+function createSimpleBiquad(
+  type: "lowpass" | "highpass",
+  freq: number,
+  q: number,
+  sr: number
+): (x: number) => number {
+  const w0 = (2 * Math.PI * freq) / sr;
+  const cosw0 = Math.cos(w0);
+  const sinw0 = Math.sin(w0);
+  const alpha = sinw0 / (2 * q);
+
+  let b0: number;
+  let b1: number;
+  let b2: number;
+  if (type === "lowpass") {
+    b0 = (1 - cosw0) / 2;
+    b1 = 1 - cosw0;
+    b2 = (1 - cosw0) / 2;
+  } else {
+    b0 = (1 + cosw0) / 2;
+    b1 = -(1 + cosw0);
+    b2 = (1 + cosw0) / 2;
+  }
+  const a0 = 1 + alpha;
+  const a1 = (-2 * cosw0) / a0;
+  const a2 = (1 - alpha) / a0;
+  b0 /= a0;
+  b1 /= a0;
+  b2 /= a0;
+
+  let x1 = 0;
+  let x2 = 0;
+  let y1 = 0;
+  let y2 = 0;
+  return (x: number) => {
+    const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+    x2 = x1;
+    x1 = x;
+    y2 = y1;
+    y1 = y;
+    return y;
+  };
+}
+
+let cachedRainStereo: {
+  sampleRate: number;
+  left: Float32Array;
+  right: Float32Array;
+} | null = null;
+
+/**
+ * Generates an 8-second seamless stereo natural night-rain buffer using
+ * multi-layer physical acoustics:
+ * 1) Distant rain sheet on foliage (HPF 680 Hz -> LPF 3800 Hz, zero low wind rumble)
+ * 2) Granular mid-distance raindrop patter (~105 drops/sec)
+ * 3) Distinct foreground leaf/ledge impacts + subtle Minnaert water droplets
+ */
+function getNightRainStereo(sampleRate: number): {
+  left: Float32Array;
+  right: Float32Array;
+} {
+  if (cachedRainStereo && cachedRainStereo.sampleRate === sampleRate) {
+    return { left: cachedRainStereo.left, right: cachedRainStereo.right };
+  }
+
+  const durationSec = 8;
+  const totalSamples = sampleRate * durationSec;
+  const xfadeLen = Math.floor(sampleRate * 0.08);
+  const rand = createRainRng(91247);
+
+  const left = new Float32Array(totalSamples);
+  const right = new Float32Array(totalSamples);
+
+  // Layer 1: Soft, cozy distant rainfall wash with seamless overlap crossfade
+  const hpL = createSimpleBiquad("highpass", 680, 0.62, sampleRate);
+  const lpL = createSimpleBiquad("lowpass", 3800, 0.58, sampleRate);
+  const hpR = createSimpleBiquad("highpass", 680, 0.62, sampleRate);
+  const lpR = createSimpleBiquad("lowpass", 3800, 0.58, sampleRate);
+
+  let p0L = 0;
+  let p1L = 0;
+  let p0R = 0;
+  let p1R = 0;
+
+  const bedTotal = totalSamples + xfadeLen;
+  const tailL = new Float32Array(xfadeLen);
+  const tailR = new Float32Array(xfadeLen);
+  const twoPiOverDur = (2 * Math.PI) / totalSamples;
+
+  for (let i = 0; i < bedTotal; i++) {
+    const wL = rand() * 2 - 1;
+    p0L = 0.96 * p0L + wL * 0.08;
+    p1L = 0.78 * p1L + wL * 0.22;
+    const rawL = p0L + p1L + wL * 0.13;
+
+    const wR = rand() * 2 - 1;
+    p0R = 0.96 * p0R + wR * 0.08;
+    p1R = 0.78 * p1R + wR * 0.22;
+    const rawR = p0R + p1R + wR * 0.13;
+
+    const phaseIdx = i % totalSamples;
+    const swell =
+      1 +
+      0.04 * Math.sin(twoPiOverDur * phaseIdx) +
+      0.025 * Math.sin(twoPiOverDur * 2 * phaseIdx + 1.4);
+
+    const outL = lpL(hpL(rawL)) * 0.225 * swell;
+    const outR = lpR(hpR(rawR)) * 0.225 * swell;
+
+    if (i < totalSamples) {
+      left[i] = outL;
+      right[i] = outR;
+    } else {
+      const tIdx = i - totalSamples;
+      tailL[tIdx] = outL;
+      tailR[tIdx] = outR;
+    }
+  }
+
+  for (let i = 0; i < xfadeLen; i++) {
+    const t = i / xfadeLen;
+    const fadeIn = Math.sin(t * Math.PI * 0.5);
+    const fadeOut = Math.cos(t * Math.PI * 0.5);
+    left[i] = left[i] * fadeIn + tailL[i] * fadeOut;
+    right[i] = right[i] * fadeIn + tailR[i] * fadeOut;
+  }
+
+  // Layer 2: Granular medium-distance raindrop patter (~105 drops/sec)
+  const midDrops = Math.floor(durationSec * 105);
+  for (let d = 0; d < midDrops; d++) {
+    const startIdx = Math.floor(rand() * totalSamples);
+    const u = rand();
+    const amp = 0.075 + 0.36 * u * u;
+    const pan = rand() * 1.8 - 0.9;
+    const gL = Math.cos(((pan + 1) * Math.PI) / 4) * amp;
+    const gR = Math.sin(((pan + 1) * Math.PI) / 4) * amp;
+
+    const decayRate = Math.exp(-1 / ((0.0018 + rand() * 0.0042) * sampleRate));
+    const len = Math.floor((0.006 + rand() * 0.013) * sampleRate);
+    const fDrop = 1300 + rand() * 3300;
+    const w = (2 * Math.PI * fDrop) / sampleRate;
+    const r = 0.82 + rand() * 0.1;
+    const a1 = -2 * r * Math.cos(w);
+    const a2 = r * r;
+
+    let y1 = 0;
+    let y2 = 0;
+    let env = 1;
+    for (let k = 0; k < len; k++) {
+      const excite =
+        k < 16 ? (rand() * 2 - 1) * (1 - k / 16) : (rand() * 2 - 1) * 0.06;
+      const y = excite - a1 * y1 - a2 * y2;
+      y2 = y1;
+      y1 = y;
+      const out = y * env * 0.21;
+      env *= decayRate;
+      const idx = (startIdx + k) % totalSamples;
+      left[idx] += out * gL;
+      right[idx] += out * gR;
+    }
+  }
+
+  // Layer 3A: Close raindrops hitting wet foliage & veranda eaves
+  const addLeafDrop = (startIdx: number, amp: number, pan: number) => {
+    const gL = Math.cos(((pan + 1) * Math.PI) / 4) * amp;
+    const gR = Math.sin(((pan + 1) * Math.PI) / 4) * amp;
+
+    const fSplash = 1850 + rand() * 2700;
+    const fThump = 460 + rand() * 440;
+    const wS = (2 * Math.PI * fSplash) / sampleRate;
+    const rS = 0.8 + rand() * 0.09;
+    const a1S = -2 * rS * Math.cos(wS);
+    const a2S = rS * rS;
+
+    const wT = (2 * Math.PI * fThump) / sampleRate;
+    const rT = 0.89 + rand() * 0.05;
+    const a1T = -2 * rT * Math.cos(wT);
+    const a2T = rT * rT;
+
+    const decayS = Math.exp(-1 / ((0.002 + rand() * 0.0038) * sampleRate));
+    const decayT = Math.exp(-1 / ((0.004 + rand() * 0.0055) * sampleRate));
+    const len = Math.floor(0.024 * sampleRate);
+
+    let y1S = 0;
+    let y2S = 0;
+    let y1T = 0;
+    let y2T = 0;
+    let envS = 1;
+    let envT = 1;
+
+    for (let k = 0; k < len; k++) {
+      const tri = k < 7 ? k / 7 : k < 14 ? (14 - k) / 7 : 0;
+      const imp = k < 14 ? (rand() * 2 - 1) * tri : (rand() * 2 - 1) * 0.035;
+      const s = imp - a1S * y1S - a2S * y2S;
+      y2S = y1S;
+      y1S = s;
+
+      const tSig = (k < 22 ? imp * 0.65 : 0) - a1T * y1T - a2T * y2T;
+      y2T = y1T;
+      y1T = tSig;
+
+      const out = s * envS * 0.22 + tSig * envT * 0.13;
+      envS *= decayS;
+      envT *= decayT;
+
+      const idx = (startIdx + k) % totalSamples;
+      left[idx] += out * gL;
+      right[idx] += out * gR;
+    }
+  };
+
+  // Layer 3B: Whisper-gentle wet-surface / puddle Minnaert droplets
+  const addWaterDrop = (startIdx: number, amp: number, pan: number) => {
+    const gL = Math.cos(((pan + 1) * Math.PI) / 4) * amp;
+    const gR = Math.sin(((pan + 1) * Math.PI) / 4) * amp;
+
+    const f0 = 920 + rand() * 1180;
+    const fEnd = f0 * (1.3 + rand() * 0.26);
+    const dur = 0.013 + rand() * 0.01;
+    const tau = dur * 0.28;
+    const len = Math.floor(dur * sampleRate);
+    let phase = 0;
+
+    const fKiss = 2600 + rand() * 2000;
+    const wK = (2 * Math.PI * fKiss) / sampleRate;
+    const a1K = -2 * 0.8 * Math.cos(wK);
+    const a2K = 0.64;
+    let k1 = 0;
+    let k2 = 0;
+
+    for (let k = 0; k < len; k++) {
+      const t = k / sampleRate;
+      const p = t / dur;
+      const instFreq = f0 + (fEnd - f0) * Math.sqrt(p);
+      phase += (2 * Math.PI * instFreq) / sampleRate;
+
+      const attack = t < 0.0018 ? t / 0.0018 : 1;
+      const env = attack * Math.exp(-t / tau);
+
+      const kissIn = k < 14 ? rand() * 2 - 1 : 0;
+      const kiss = kissIn - a1K * k1 - a2K * k2;
+      k2 = k1;
+      k1 = kiss;
+      const kissEnv = Math.exp(-t / 0.0016);
+
+      const sig = Math.sin(phase) * env * 0.23 + kiss * kissEnv * 0.095;
+      const idx = (startIdx + k) % totalSamples;
+      left[idx] += sig * gL;
+      right[idx] += sig * gR;
+    }
+  };
+
+  const closeLeafCount = Math.floor(durationSec * 13.5);
+  for (let d = 0; d < closeLeafCount; d++) {
+    const startIdx = Math.floor(rand() * totalSamples);
+    const pan = rand() * 1.75 - 0.875;
+    const amp = 0.26 + rand() * 0.44;
+    addLeafDrop(startIdx, amp, pan);
+
+    if (rand() < 0.24) {
+      const offset = Math.floor((0.05 + rand() * 0.12) * sampleRate);
+      addLeafDrop(
+        (startIdx + offset) % totalSamples,
+        amp * (0.45 + rand() * 0.32),
+        Math.max(-0.9, Math.min(0.9, pan + (rand() - 0.5) * 0.22))
+      );
+    }
+  }
+
+  let cursor = Math.floor(0.35 * sampleRate);
+  while (cursor < totalSamples - sampleRate * 0.2) {
+    const pan = rand() * 1.55 - 0.775;
+    const amp = 0.16 + rand() * 0.2;
+    addWaterDrop(cursor, amp, pan);
+
+    const echoDelay = Math.floor((0.02 + rand() * 0.018) * sampleRate);
+    addWaterDrop((cursor + echoDelay) % totalSamples, amp * 0.16, -pan * 0.45);
+
+    const gapSec = rand() < 0.22 ? 0.15 + rand() * 0.16 : 0.34 + rand() * 0.56;
+    cursor += Math.floor(gapSec * sampleRate);
+  }
+
+  // Final cozy tone shaping: strip sub-260 Hz (zero wind rumble) + smooth warm top
+  const finalHpL = createSimpleBiquad("highpass", 260, 0.7, sampleRate);
+  const finalHpR = createSimpleBiquad("highpass", 260, 0.7, sampleRate);
+  const finalLpL = createSimpleBiquad("lowpass", 5600, 0.68, sampleRate);
+  const finalLpR = createSimpleBiquad("lowpass", 5600, 0.68, sampleRate);
+
+  let peak = 0;
+  for (let i = 0; i < totalSamples; i++) {
+    left[i] = finalLpL(finalHpL(left[i]));
+    right[i] = finalLpR(finalHpR(right[i]));
+    const m = Math.max(Math.abs(left[i]), Math.abs(right[i]));
+    if (m > peak) peak = m;
+  }
+
+  const norm = peak > 0 ? 0.8 / peak : 1;
+  for (let i = 0; i < totalSamples; i++) {
+    left[i] = Math.tanh(left[i] * norm * 1.3) * 0.8;
+    right[i] = Math.tanh(right[i] * norm * 1.3) * 0.8;
+  }
+
+  cachedRainStereo = { sampleRate, left, right };
+  return { left, right };
+}
 
 function createSoundscapeHandle(
   track: SoundTrack
@@ -302,39 +616,77 @@ function createSoundscapeHandle(
       (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return null;
     const ctx = new AudioCtx();
+    void ctx.resume().catch(() => {});
+
     const master = ctx.createGain();
+    const targetGain = track === "rain" ? 0.28 : 0.08;
     master.gain.setValueAtTime(0.001, ctx.currentTime);
-    master.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 1.2);
+    master.gain.exponentialRampToValueAtTime(targetGain, ctx.currentTime + 1.2);
     master.connect(ctx.destination);
 
     const stopCallbacks: (() => void)[] = [];
+    let stopped = false;
 
     if (track === "rain") {
-      const bufferSize = ctx.sampleRate * 2;
-      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      let seed = 1337;
-      let b0 = 0;
-      let b1 = 0;
-      let b2 = 0;
-      for (let i = 0; i < bufferSize; i++) {
-        seed = (seed * 16807) % 2147483647;
-        const white = (seed / 2147483647) * 2 - 1;
-        b0 = 0.997 * b0 + white * 0.029;
-        b1 = 0.985 * b1 + white * 0.032;
-        b2 = 0.95 * b2 + white * 0.048;
-        data[i] = (b0 + b1 + b2 + white * 0.05) * 0.6;
-      }
+      const { left, right } = getNightRainStereo(ctx.sampleRate);
+      const buffer = ctx.createBuffer(2, left.length, ctx.sampleRate);
+      buffer.getChannelData(0).set(left);
+      buffer.getChannelData(1).set(right);
+
       const src = ctx.createBufferSource();
       src.buffer = buffer;
       src.loop = true;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 650;
-      src.connect(filter);
-      filter.connect(master);
+      src.connect(master);
       src.start();
-      stopCallbacks.push(() => src.stop());
+      stopCallbacks.push(() => {
+        try {
+          src.stop();
+        } catch {
+          // Already stopped
+        }
+      });
+
+      // Live non-repeating foreground water-droplet accents so long timers stay organic
+      const liveRand = createRainRng(
+        Math.floor((ctx.currentTime * 10000 + 3719) % 2147483640) + 1
+      );
+      const dropIntervalId = window.setInterval(() => {
+        if (stopped || ctx.state !== "running") return;
+        if (liveRand() > 0.45) return;
+
+        const now = ctx.currentTime + liveRand() * 0.18;
+        const f0 = 960 + liveRand() * 1100;
+        const dur = 0.016 + liveRand() * 0.011;
+
+        const osc = ctx.createOscillator();
+        const env = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f0, now);
+        osc.frequency.exponentialRampToValueAtTime(
+          f0 * (1.32 + liveRand() * 0.24),
+          now + dur
+        );
+
+        const dropAmp = 0.028 + liveRand() * 0.032;
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(dropAmp, now + 0.002);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(env);
+        if (typeof ctx.createStereoPanner === "function") {
+          const panner = ctx.createStereoPanner();
+          panner.pan.setValueAtTime(liveRand() * 1.5 - 0.75, now);
+          env.connect(panner);
+          panner.connect(master);
+        } else {
+          env.connect(master);
+        }
+
+        osc.start(now);
+        osc.stop(now + dur + 0.005);
+      }, 520);
+
+      stopCallbacks.push(() => window.clearInterval(dropIntervalId));
     } else {
       const freqs = track === "tibetan" ? [216, 324, 432] : [136.1, 142.1];
       freqs.forEach((f, idx) => {
@@ -346,13 +698,23 @@ function createSoundscapeHandle(
         osc.connect(g);
         g.connect(master);
         osc.start();
-        stopCallbacks.push(() => osc.stop());
+        stopCallbacks.push(() => {
+          try {
+            osc.stop();
+          } catch {
+            // Already stopped
+          }
+        });
       });
     }
 
     return {
       ctx,
-      stop: () => stopCallbacks.forEach((fn) => fn()),
+      stop: () => {
+        if (stopped) return;
+        stopped = true;
+        stopCallbacks.forEach((fn) => fn());
+      },
     };
   } catch {
     return null;
