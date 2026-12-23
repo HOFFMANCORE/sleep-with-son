@@ -73,6 +73,11 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/sleep-ai" className="nav-link">
+                  {nav.sleepAi}
+                </Link>
+              </li>
+              <li>
                 <Link href="/sleep-lab" className="nav-link">
                   {nav.sleepLab}
                 </Link>

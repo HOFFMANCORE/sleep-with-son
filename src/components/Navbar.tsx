@@ -27,6 +27,7 @@ export default function Navbar({ onOpenReserve }: NavbarProps) {
     { href: "/", label: t.home },
     { href: "/method", label: t.method },
     { href: "/experience", label: t.experience },
+    { href: "/sleep-ai", label: t.sleepAi },
     { href: "/sleep-lab", label: t.sleepLab },
     { href: "/devices", label: t.devices },
     { href: "/nutrition", label: t.nutrition },

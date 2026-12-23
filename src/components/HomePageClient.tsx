@@ -5,13 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Bot,
   CheckCircle2,
   Handshake,
+  Sparkles,
   Watch,
 } from "lucide-react";
 import { COPY, type Locale } from "@/data/translations";
 import { useLocale } from "@/context/LocaleContext";
 import { getWearableById } from "@/data/wearables";
+import { AI_QUICK_PROMPTS } from "@/data/sleepAiData";
 import { useWearableStorage } from "@/hooks/useSleepStorage";
 import Navbar from "./Navbar";
 import HeroSection from "./HeroSection";
@@ -77,9 +80,9 @@ const PORTAL_CARDS: PortalCard[] = [
     image: "/images/son-tea-ritual.webp",
     title: { th: "โภชนาการเพื่อการนอน", en: "Sleep Nutrition Lab", zh: "睡眠营养指南" },
     desc: {
-      th: "คำนวณเวลาหยุดคาเฟอีน-มื้อเย็น และเช็กคะแนนมื้อคืนนี้",
-      en: "Bedtime cutoff clock, food explorer & meal score",
-      zh: "咖啡因/晚餐时间计算器、助眠食材与评分",
+      th: "ภาพอาหาร 10 เมนู คำนวณเวลาหยุดคาเฟอีน และเช็กคะแนนมื้อคืนนี้",
+      en: "10 curated foods, cutoff clock & tonight's meal score",
+      zh: "10 款助眠食材图鉴、截止时间计算器与饮食评分",
     },
   },
   {
@@ -98,6 +101,12 @@ const PORTAL_CARDS: PortalCard[] = [
 const HOME_COPY: Record<
   Locale,
   {
+    aiKicker: string;
+    aiTitleThin: string;
+    aiTitleBold: string;
+    aiDesc: string;
+    aiBtn: string;
+    aiQuickHeading: string;
     exploreKicker: string;
     exploreTitle: string;
     exploreBtn: string;
@@ -110,6 +119,13 @@ const HOME_COPY: Record<
   }
 > = {
   th: {
+    aiKicker: "SON SLEEP AI · POWERED BY WOBR AI & DEEP PEACE",
+    aiTitleThin: "คุยกับโค้ชการนอน AI ส่วนตัว ",
+    aiTitleBold: "ตลอด 24 ชม.",
+    aiDesc:
+      "ปรึกษาอาการนอนไม่หลับ จัดแผนก่อนนอนตามสภาพวันของคุณ เปิดเสียงบำบัดพร้อม Sleep Timer และบันทึก Sleep Diary",
+    aiBtn: "เปิด SON Sleep AI",
+    aiQuickHeading: "ลองกดถามทันที",
     exploreKicker: "EXPLORE SON WELLNESS",
     exploreTitle: "เลือกประสบการณ์ที่คุณอยากเริ่มต้น",
     exploreBtn: "เปิดหน้านี้",
@@ -122,6 +138,13 @@ const HOME_COPY: Record<
     philosophyBtn: "สำรวจทั้ง 10 ศาสตร์",
   },
   en: {
+    aiKicker: "SON SLEEP AI · POWERED BY WOBR AI & DEEP PEACE",
+    aiTitleThin: "Meet Your 24/7 ",
+    aiTitleBold: "AI Sleep Coach",
+    aiDesc:
+      "Chat through tonight’s sleep hurdles, get an adaptive bedtime plan, play ambient audio with a Sleep Timer, and log your morning diary.",
+    aiBtn: "Open SON Sleep AI",
+    aiQuickHeading: "Try a quick question",
     exploreKicker: "EXPLORE SON WELLNESS",
     exploreTitle: "Choose Where to Begin",
     exploreBtn: "Explore",
@@ -134,6 +157,13 @@ const HOME_COPY: Record<
     philosophyBtn: "Explore All 10 Pillars",
   },
   zh: {
+    aiKicker: "SON SLEEP AI · WOBR AI 与 DEEP PEACE 驱动",
+    aiTitleThin: "24 小时专属 ",
+    aiTitleBold: "AI 睡眠教练",
+    aiDesc:
+      "实时解答睡前困扰、定制今晚放松流程、播放助眠音景并定时关闭，以及 10 秒晨间打卡分析。",
+    aiBtn: "打开 SON Sleep AI",
+    aiQuickHeading: "立即试试快捷提问",
     exploreKicker: "探索 SON WELLNESS",
     exploreTitle: "选择您想开启的睡眠体验",
     exploreBtn: "进入页面",
@@ -173,6 +203,9 @@ export default function HomePageClient() {
   const h = HOME_COPY[locale];
   const v = COPY[locale].vision;
   const cta = COPY[locale].cta;
+  const homePrompts = AI_QUICK_PROMPTS.filter((p) =>
+    ["awake-1am", "work-stress", "tonight-plan"].includes(p.id)
+  );
 
   return (
     <>
@@ -182,7 +215,56 @@ export default function HomePageClient() {
         {/* 1. Sculptural Cutout Hero */}
         <HeroSection locale={locale} onOpenReserve={openReserve} />
 
-        {/* 2. Clean 6-Card Multi-Page Portal Grid (Zero Anchor Clutter) */}
+        {/* 2. Seamless SON Sleep AI × WOBR AI Feature Showcase Band */}
+        <section className="home-ai-band" aria-labelledby="home-ai-heading">
+          <div className="container">
+            <div className="home-ai-card">
+              <div>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", color: "var(--gold)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" }}>
+                  <Bot size={15} />
+                  <span>{h.aiKicker}</span>
+                </div>
+                <h2 id="home-ai-heading" className="home-ai-title">
+                  <span className="w-thin">{h.aiTitleThin}</span>
+                  <strong>{h.aiTitleBold}</strong>
+                </h2>
+                <p className="home-ai-desc">{h.aiDesc}</p>
+                <div style={{ marginTop: "1.25rem" }}>
+                  <Link
+                    href="/sleep-ai"
+                    id="home-sleep-ai-cta"
+                    className="btn-primary"
+                  >
+                    {h.aiBtn}
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="home-ai-prompts">
+                <div style={{ fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.14em", color: "var(--text-muted)", textTransform: "uppercase" }}>
+                  {h.aiQuickHeading}
+                </div>
+                {homePrompts.map((prompt) => (
+                  <Link
+                    key={prompt.id}
+                    href={`/sleep-ai?prompt=${prompt.id}`}
+                    id={`home-ai-prompt-${prompt.id}`}
+                    className="home-ai-prompt-link"
+                  >
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                      <Sparkles size={14} style={{ color: "var(--gold)", flexShrink: 0 }} />
+                      <span>{prompt.label[locale]}</span>
+                    </span>
+                    <ArrowRight size={14} style={{ color: "var(--gold)", flexShrink: 0 }} />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Clean 6-Card Multi-Page Portal Grid */}
         <section className="section section-surface" aria-labelledby="portal-heading">
           <div className="container">
             <span className="kicker">{h.exploreKicker}</span>
@@ -222,7 +304,7 @@ export default function HomePageClient() {
           </div>
         </section>
 
-        {/* 3. Balanced 2-Column Spotlight: Live Wearable Status + Philosophy */}
+        {/* 4. Balanced 2-Column Spotlight: Live Wearable Status + Philosophy */}
         <section className="section">
           <div className="container">
             <div className="home-spotlight-grid">
@@ -327,7 +409,7 @@ export default function HomePageClient() {
           </div>
         </section>
 
-        {/* 4. Compact Priority Access CTA Banner */}
+        {/* 5. Compact Priority Access CTA Banner */}
         <section className="section" style={{ paddingTop: "0.5rem" }}>
           <div className="container">
             <div className="cta-banner">

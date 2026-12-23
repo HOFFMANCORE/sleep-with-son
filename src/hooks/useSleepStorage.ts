@@ -6,8 +6,13 @@ import {
   getWearableById,
   type WearableId,
 } from "@/data/wearables";
+import {
+  DEFAULT_DIARY_ENTRIES,
+  type DiaryEntry,
+} from "@/data/sleepAiData";
 
 const PLAN_STORAGE_KEY = "son_wellness_7day_plan";
+const DIARY_STORAGE_KEY = "son_wellness_sleep_diary";
 const CHANGE_EVENT = "son-wellness-storage-change";
 
 function subscribe(callback: () => void) {
@@ -115,4 +120,61 @@ export function useSevenDayPlanStorage(): {
   };
 
   return { completedDays, toggleDay, resetPlan };
+}
+
+function getDiarySnapshot(): string {
+  try {
+    return window.localStorage.getItem(DIARY_STORAGE_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function getServerDiarySnapshot(): string {
+  return "";
+}
+
+export function useSleepDiaryStorage(): {
+  entries: DiaryEntry[];
+  addEntry: (entry: DiaryEntry) => void;
+  resetDiary: () => void;
+} {
+  const raw = useSyncExternalStore(
+    subscribe,
+    getDiarySnapshot,
+    getServerDiarySnapshot
+  );
+
+  let entries: DiaryEntry[] = DEFAULT_DIARY_ENTRIES;
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        entries = parsed;
+      }
+    } catch {
+      entries = DEFAULT_DIARY_ENTRIES;
+    }
+  }
+
+  const addEntry = (entry: DiaryEntry) => {
+    const next = [entry, ...entries].slice(0, 10);
+    try {
+      window.localStorage.setItem(DIARY_STORAGE_KEY, JSON.stringify(next));
+      notifyChange();
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const resetDiary = () => {
+    try {
+      window.localStorage.removeItem(DIARY_STORAGE_KEY);
+      notifyChange();
+    } catch {
+      // Ignore
+    }
+  };
+
+  return { entries, addEntry, resetDiary };
 }
