@@ -61,6 +61,7 @@ export default function HomePageClient() {
                   src="/images/retreat-suite.jpg"
                   alt="Five-star twilight sleep retreat suite"
                   fill
+                  loading="eager"
                   sizes="100vw"
                 />
               </div>

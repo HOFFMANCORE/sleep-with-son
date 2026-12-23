@@ -69,6 +69,7 @@ export default function MethodSection({ locale }: MethodSectionProps) {
                 src={current.image}
                 alt={current.title[locale]}
                 fill
+                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 520px"
               />
             </div>

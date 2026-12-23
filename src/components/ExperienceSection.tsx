@@ -32,6 +32,7 @@ export default function ExperienceSection({ locale }: ExperienceSectionProps) {
                 src="/images/son-breathwork.jpg"
                 alt="Son Yuke leading serene breathwork and sound healing meditation"
                 fill
+                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 500px"
               />
             </div>

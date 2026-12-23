@@ -34,6 +34,7 @@ export default function ProductsContentSection({
               src="/images/sleep-collection.jpg"
               alt="SON Sleep Collection flatlay — amber mist, essential oil, silk eye mask, herbal tea caddy, and linen"
               fill
+              loading="eager"
               sizes="(max-width: 1024px) 100vw, 660px"
             />
           </div>
