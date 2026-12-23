@@ -85,10 +85,9 @@ export default function PitchDeckClient() {
               EXECUTIVE & PARTNER BRIEFING · UNLISTED ROUTE (/pitch)
             </div>
             <h1
-              className="font-thai-serif"
-              style={{ fontSize: "1.45rem", fontWeight: 500, marginTop: "0.2rem" }}
+              style={{ fontSize: "1.35rem", fontWeight: 300, marginTop: "0.2rem" }}
             >
-              SON WELLNESS — Business Model & 90-Day Launch Plan
+              <strong>SON WELLNESS</strong> — Business Model &amp; 90-Day Launch Plan
             </h1>
           </div>
 
@@ -404,7 +403,7 @@ export default function PitchDeckClient() {
             ไม่ได้จบแค่อีเวนต์ครั้งเดียว แต่สร้างทรัพย์สินทางปัญญา ฐานสมาชิก และรายได้ต่อเนื่อง 6 แกน (เริ่ม 3 แกนแรกก่อน: Event + คอนเทนต์ก่อนนอน + SON Sleep AI)
           </p>
 
-          <div className="pitch-calc-grid" style={{ alignItems: "center" }}>
+          <div className="pitch-calc-grid">
             <div className="pitch-card" style={{ display: "flex", justifyContent: "center" }}>
               <svg
                 viewBox="0 0 440 400"

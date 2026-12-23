@@ -31,7 +31,7 @@ export default function ProductsContentSection({
         <div className="collection-hero">
           <div className="editorial-photo" style={{ aspectRatio: "16 / 9" }}>
             <Image
-              src="/images/sleep-collection.jpg"
+              src="/images/sleep-collection.webp"
               alt="SON Sleep Collection flatlay — amber mist, essential oil, silk eye mask, herbal tea caddy, and linen"
               fill
               loading="eager"

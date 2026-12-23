@@ -58,7 +58,7 @@ export default function HomePageClient() {
             <div className="cta-banner">
               <div className="cta-banner-bg" aria-hidden="true">
                 <Image
-                  src="/images/retreat-suite.jpg"
+                  src="/images/retreat-suite.webp"
                   alt="Five-star twilight sleep retreat suite"
                   fill
                   loading="eager"
@@ -98,7 +98,7 @@ export default function HomePageClient() {
       <Footer locale={locale} onOpenSponsor={openSponsor} />
 
       <ReserveModal
-        key={`${modalMode}-${selectedPackage ?? "default"}-${modalOpen}`}
+        key={`${locale}-${modalMode}-${selectedPackage ?? "default"}-${modalOpen}`}
         open={modalOpen}
         locale={locale}
         initialMode={modalMode}

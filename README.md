@@ -38,8 +38,8 @@ public/images/               # Editorial imagery & portraits (easy 1-file swap)
 ## Swapping Official Portraits
 
 To replace the hero or meditation portrait with raw official photos from `@sonyuke`:
-- Replace `public/images/son-portrait.jpg` (3:4 portrait)
-- Replace `public/images/son-breathwork.jpg` (4:3 landscape)
+- Replace `public/images/son-portrait.webp` (3:4 portrait)
+- Replace `public/images/son-breathwork.webp` (4:3 landscape)
 
 ## Running Locally & Deploying to Vercel
 

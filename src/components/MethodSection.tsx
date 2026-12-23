@@ -24,7 +24,33 @@ export default function MethodSection({ locale }: MethodSectionProps) {
         </h2>
         <p className="section-lead">{t.lead}</p>
 
+        {/* Mobile / Tablet instant pill switcher placed right above the detail card */}
+        <div
+          className="method-mobile-pills"
+          role="tablist"
+          aria-label="10 Sleep Disciplines mobile switcher"
+        >
+          {SLEEP_DISCIPLINES.map((item, idx) => {
+            const isActive = idx === selectedIndex;
+            return (
+              <button
+                key={item.number}
+                id={`method-pill-mobile-${item.number}`}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`method-pill-btn ${isActive ? "active" : ""}`}
+                onClick={() => setSelectedIndex(idx)}
+              >
+                <strong>{item.number}</strong>
+                <span>{item.enTitle}</span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="method-layout">
+          {/* Desktop vertical editorial list */}
           <div className="method-list" role="tablist" aria-label="10 Sleep Disciplines">
             {SLEEP_DISCIPLINES.map((item, idx) => {
               const isActive = idx === selectedIndex;
@@ -43,7 +69,7 @@ export default function MethodSection({ locale }: MethodSectionProps) {
                     <div className="method-item-title">
                       {item.enTitle}{" "}
                       {locale !== "en" && (
-                        <span style={{ color: "var(--text-secondary)", fontWeight: 400 }}>
+                        <span style={{ color: "var(--text-secondary)", fontWeight: 300 }}>
                           — {item.title[locale]}
                         </span>
                       )}

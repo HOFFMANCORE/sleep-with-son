@@ -17,7 +17,9 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
         <div className="footer-grid">
           <div>
             <div className="brand-mark">
-              <span className="brand-mark-top">SON WELLNESS</span>
+              <span className="brand-mark-top">
+                <strong>SON</strong> WELLNESS
+              </span>
               <span className="brand-mark-sub">SLEEP WITH SON · มานอนกับพี่สน</span>
             </div>
             <p

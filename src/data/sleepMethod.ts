@@ -34,7 +34,7 @@ export const SLEEP_DISCIPLINES: SleepDiscipline[] = [
       en: ["Circadian Rhythm", "Deep & REM Cycles", "HRV Trends"],
       zh: ["昼夜节律", "深睡与 REM", "HRV 指标"],
     },
-    image: "/images/retreat-suite.jpg",
+    image: "/images/retreat-suite.webp",
   },
   {
     number: "02",
@@ -59,7 +59,7 @@ export const SLEEP_DISCIPLINES: SleepDiscipline[] = [
       en: ["Diaphragmatic", "4-7-8 Cadence", "Calm Vagus Nerve"],
       zh: ["腹式呼吸", "4-7-8 节律", "舒缓焦虑"],
     },
-    image: "/images/son-breathwork.jpg",
+    image: "/images/son-breathwork.webp",
   },
   {
     number: "03",
@@ -84,7 +84,7 @@ export const SLEEP_DISCIPLINES: SleepDiscipline[] = [
       en: ["Tibetan Bowls", "Crystal Acoustics", "Live Sound Bath"],
       zh: ["喜马拉雅颂钵", "水晶钵", "现场声浴"],
     },
-    image: "/images/sound-healing.jpg",
+    image: "/images/sound-healing.webp",
   },
   {
     number: "04",
@@ -109,7 +109,7 @@ export const SLEEP_DISCIPLINES: SleepDiscipline[] = [
       en: ["Body Scan", "Yoga Nidra", "Mental Unwind"],
       zh: ["身体扫描", "瑜伽休息术", "释放思绪"],
     },
-    image: "/images/hero-sanctuary.jpg",
+    image: "/images/hero-sanctuary.webp",
   },
   {
     number: "05",
@@ -134,7 +134,7 @@ export const SLEEP_DISCIPLINES: SleepDiscipline[] = [
       en: ["Neck & Shoulders", "Restorative Flow", "Bedtime Ready"],
       zh: ["肩颈舒缓", "修复瑜伽", "床上可练"],
     },
-    image: "/images/son-breathwork.jpg",
+    image: "/images/son-breathwork.webp",
   },
   {
     number: "06",
@@ -159,7 +159,7 @@ export const SLEEP_DISCIPLINES: SleepDiscipline[] = [
       en: ["Lavender", "Chamomile", "Scent Anchoring"],
       zh: ["薰衣草", "洋甘菊", "香氛仪式"],
     },
-    image: "/images/aroma-ritual.jpg",
+    image: "/images/aroma-ritual.webp",
   },
   {
     number: "07",
@@ -184,7 +184,7 @@ export const SLEEP_DISCIPLINES: SleepDiscipline[] = [
       en: ["Gentle Acupressure", "Jaw & Temple Release", "Self-Care"],
       zh: ["轻柔指压", "头面部放松", "5 分钟仪式"],
     },
-    image: "/images/aroma-ritual.jpg",
+    image: "/images/aroma-ritual.webp",
   },
   {
     number: "08",
@@ -209,7 +209,7 @@ export const SLEEP_DISCIPLINES: SleepDiscipline[] = [
       en: ["Caffeine Timing", "Herbal Infusions", "Nutrition Science"],
       zh: ["咖啡因管理", "草本晚安茶", "饮食时间"],
     },
-    image: "/images/aroma-ritual.jpg",
+    image: "/images/aroma-ritual.webp",
   },
   {
     number: "09",
@@ -234,7 +234,7 @@ export const SLEEP_DISCIPLINES: SleepDiscipline[] = [
       en: ["Warm Lighting", "Thermal Comfort", "Digital Sunset"],
       zh: ["光温控制", "奢华寝具", "睡前断网"],
     },
-    image: "/images/retreat-suite.jpg",
+    image: "/images/retreat-suite.webp",
   },
   {
     number: "10",
@@ -259,7 +259,7 @@ export const SLEEP_DISCIPLINES: SleepDiscipline[] = [
       en: ["EEG Feedback", "Wearable API", "AI Sleep Coach"],
       zh: ["EEG 可视化", "手表互联", "AI 睡眠教练"],
     },
-    image: "/images/hero-sanctuary.jpg",
+    image: "/images/hero-sanctuary.webp",
   },
 ];
 

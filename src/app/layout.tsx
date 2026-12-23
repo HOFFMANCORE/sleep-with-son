@@ -1,28 +1,13 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  IBM_Plex_Sans_Thai,
-  Noto_Serif_Thai,
-} from "next/font/google";
+import { K2D } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const k2d = K2D({
+  variable: "--font-k2d",
+  subsets: ["thai", "latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
   style: ["normal", "italic"],
-});
-
-const notoSerifThai = Noto_Serif_Thai({
-  variable: "--font-thai-serif",
-  subsets: ["thai", "latin"],
-  weight: ["400", "500", "600"],
-});
-
-const ibmPlexThai = IBM_Plex_Sans_Thai({
-  variable: "--font-sans",
-  subsets: ["thai", "latin"],
-  weight: ["300", "400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -40,7 +25,7 @@ export const metadata: Metadata = {
       "Rest Better. Live Better. ประสบการณ์ดูแลการนอนหลับแบบองค์รวมระดับ 5 ดาว โดย สน ยุกต์ ส่งไพศาล",
     type: "website",
     locale: "th_TH",
-    images: ["/images/hero-sanctuary.jpg"],
+    images: ["/images/hero-sanctuary.webp"],
   },
 };
 
@@ -50,10 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="th"
-      className={`${cormorant.variable} ${notoSerifThai.variable} ${ibmPlexThai.variable}`}
-    >
+    <html lang="th" className={k2d.variable}>
       <body>{children}</body>
     </html>
   );

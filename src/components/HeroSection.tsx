@@ -21,7 +21,7 @@ export default function HeroSection({
       <section id="top" className="hero">
         <div className="hero-backdrop" aria-hidden="true">
           <Image
-            src="/images/hero-sanctuary.jpg"
+            src="/images/hero-sanctuary.webp"
             alt="Five-star nocturnal sleep sanctuary ballroom"
             fill
             priority
@@ -32,8 +32,24 @@ export default function HeroSection({
         <div className="container hero-grid">
           <div>
             <span className="kicker">{h.kicker}</span>
-            <h1 className="hero-title-en">{h.titleEn}</h1>
-            <p className="hero-title-th">{h.titleLocal}</p>
+            <h1 className="hero-title-en">
+              <span className="w-thin">SLEEP </span>
+              <strong>WITH SON</strong>
+            </h1>
+            <p className="hero-title-th">
+              {locale === "zh" ? (
+                <>
+                  <span className="w-thin">与</span>
+                  <strong>SON</strong>
+                  <span className="w-thin">一起好好睡</span>
+                </>
+              ) : (
+                <>
+                  <span className="w-thin">มานอนกับ</span>
+                  <strong>พี่สน</strong>
+                </>
+              )}
+            </p>
             <p className="hero-motto">{h.motto}</p>
             <p className="hero-copy">{h.description}</p>
 
@@ -73,18 +89,21 @@ export default function HeroSection({
             </div>
           </div>
 
-          <div>
+          <div className="hero-portrait-col">
             <div className="hero-portrait-frame">
               <Image
-                src="/images/son-portrait.jpg"
+                src="/images/son-portrait.webp"
                 alt="Son Yuke Songpaisan — Celebrity Wellness & Sleep Coach"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 460px"
+                sizes="(max-width: 820px) 100vw, 440px"
               />
               <div className="hero-portrait-caption">
                 <div>
-                  <div className="portrait-name">Son Yuke Songpaisan</div>
+                  <div className="portrait-name">
+                    <span className="w-light">Son Yuke </span>
+                    <strong>Songpaisan</strong>
+                  </div>
                   <div className="portrait-role">{h.portraitRole}</div>
                 </div>
                 <a
@@ -104,25 +123,24 @@ export default function HeroSection({
       <section className="section section-surface" aria-labelledby="vision-heading">
         <div className="container vision-grid">
           <div className="vision-image-stack">
-            <div
-              className="editorial-photo"
-              style={{ aspectRatio: "4 / 5" }}
-            >
+            <div className="editorial-photo" style={{ aspectRatio: "4 / 5" }}>
               <Image
-                src="/images/sound-healing.jpg"
+                src="/images/sound-healing.webp"
                 alt="Antique Tibetan singing bowls and warm beeswax candles"
                 fill
+                loading="eager"
                 sizes="(max-width: 1024px) 50vw, 280px"
               />
             </div>
             <div
-              className="editorial-photo"
-              style={{ aspectRatio: "4 / 5", marginTop: "2.25rem" }}
+              className="editorial-photo vision-photo-offset"
+              style={{ aspectRatio: "4 / 5" }}
             >
               <Image
-                src="/images/aroma-ritual.jpg"
+                src="/images/aroma-ritual.webp"
                 alt="Essential sleep oil, dried lavender, and warm chamomile tea"
                 fill
+                loading="eager"
                 sizes="(max-width: 1024px) 50vw, 280px"
               />
             </div>
@@ -134,7 +152,7 @@ export default function HeroSection({
               {v.title}
             </h2>
             <blockquote className="vision-quote">{v.quote}</blockquote>
-            <p style={{ color: "var(--text-secondary)", lineHeight: 1.85 }}>
+            <p style={{ color: "var(--text-secondary)", lineHeight: 1.82 }}>
               {v.body}
             </p>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronRight, Menu, X } from "lucide-react";
 import { COPY, type Locale } from "@/data/translations";
 
 interface NavbarProps {
@@ -37,7 +37,9 @@ export default function Navbar({
       <header className="navbar">
         <div className="container navbar-inner">
           <a href="#top" className="brand-mark" id="nav-brand-logo">
-            <span className="brand-mark-top">SON WELLNESS</span>
+            <span className="brand-mark-top">
+              <strong>SON</strong> WELLNESS
+            </span>
             <span className="brand-mark-sub">SLEEP WITH SON</span>
           </a>
 
@@ -85,7 +87,7 @@ export default function Navbar({
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
             >
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
@@ -96,16 +98,18 @@ export default function Navbar({
           <a
             key={item.href}
             href={item.href}
-            className="nav-link"
+            className="mobile-drawer-link"
             onClick={() => setMenuOpen(false)}
           >
-            {item.label}
+            <span>{item.label}</span>
+            <ChevronRight size={16} style={{ color: "var(--gold)" }} />
           </a>
         ))}
         <button
           id="mobile-reserve-btn"
           type="button"
           className="btn-primary"
+          style={{ width: "100%", marginTop: "0.95rem" }}
           onClick={() => {
             setMenuOpen(false);
             onOpenReserve();
