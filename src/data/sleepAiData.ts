@@ -142,7 +142,7 @@ export function generateSleepAiReply(
     return {
       isMedicalNotice: true,
       text: {
-        th: "หากมีอาการนอนไม่หลับเรื้อรัง หยุดหายใจขณะหลับ หรือต้องพึ่งยานอนหลับ โนวาและ SON Sleep AI แนะนำให้ปรึกษาแพทย์เฉพาะทางด้านการนอนหลับโดยตรงนะคะ เพื่อความปลอดภัยสูงสุด เพราะระบบนี้ช่วยดูแลเฉพาะพฤติกรรมและสุขภาวะเบื้องต้นเท่านั้นค่ะ",
+        th: "หากมีอาการนอนไม่หลับเรื้อรัง หยุดหายใจขณะหลับ หรือต้องพึ่งยานอนหลับ SON Sleep AI แนะนำให้ปรึกษาแพทย์เฉพาะทางด้านการนอนหลับโดยตรงนะครับ เพื่อความปลอดภัยสูงสุด เพราะระบบนี้ช่วยดูแลเฉพาะพฤติกรรมและสุขภาวะเบื้องต้นเท่านั้นครับ",
         en: "For persistent insomnia, suspected sleep apnea, or sleep medication questions, please consult a qualified sleep physician directly. SON Sleep AI provides lifestyle and habit coaching only—not medical diagnosis or treatment.",
         zh: "如果您长期严重失眠、怀疑睡眠呼吸暂停或涉及安眠药物调整，请优先咨询专业睡眠科医师。SON Sleep AI 仅提供日常作息与放松引导，不替代医疗诊断。",
       }[locale],
@@ -164,7 +164,7 @@ export function generateSleepAiReply(
   if (/กาแฟ|คาเฟอีน|ชาเขียว|มัทฉะ|ชานม|coffee|caffeine|matcha|espresso|咖啡|奶茶/.test(q)) {
     return {
       text: {
-        th: `คาเฟอีนมีครึ่งชีวิตประมาณ 5–8 ชม. ค่ะ${deviceTag} คืนนี้อย่าเพิ่งกังวลจนกดดันตัวเอง ลองทำ 3 ขั้นตอนนี้เพื่อช่วยให้ร่างกายยังลงสู่ Deep Sleep ได้ดีที่สุด:`,
+        th: `คาเฟอีนมีครึ่งชีวิตประมาณ 5–8 ชม. ครับ${deviceTag} คืนนี้อย่าเพิ่งกังวลจนกดดันตัวเอง ลองทำ 3 ขั้นตอนนี้เพื่อช่วยให้ร่างกายยังลงสู่ Deep Sleep ได้ดีที่สุด:`,
         en: `Caffeine lingers for 5–8 hours${deviceTag}. Don’t stress—use these 3 steps tonight to cushion your Deep Sleep:`,
         zh: `咖啡因半衰期约 5–8 小时${deviceTag}。不必过度焦虑，今晚按以下 3 步帮身体平稳入睡：`,
       }[locale],
@@ -200,7 +200,7 @@ export function generateSleepAiReply(
   if (/เครียด|งาน|คิดมาก|หัวแล่น|กังวล|stress|work|racing|anxious|overthink|压力|焦虑|工作/.test(q)) {
     return {
       text: {
-        th: `เวลาสมองยังติดอยู่กับโหมดแก้ปัญหา คลื่น Beta จะทำงานสูงกว่าปกติค่ะ${deviceTag} มาช่วยร่างกายสับสวิตช์เข้าสู่โหมดพักผ่อนด้วย 3 ขั้นตอนนี้:`,
+        th: `เวลาสมองยังติดอยู่กับโหมดแก้ปัญหา คลื่น Beta จะทำงานสูงกว่าปกติครับ${deviceTag} มาช่วยร่างกายสับสวิตช์เข้าสู่โหมดพักผ่อนด้วย 3 ขั้นตอนนี้:`,
         en: `When your brain stays in problem-solving mode, active Beta waves stay elevated${deviceTag}. Switch gears smoothly with these 3 steps:`,
         zh: `大脑停留在“处理问题模式”时，Beta 活跃波偏高${deviceTag}。用这 3 步轻柔切换至休息档：`,
       }[locale],
@@ -236,7 +236,7 @@ export function generateSleepAiReply(
   if (/ตี 3|กลางดึก|สะดุ้งตื่น|ตื่นบ่อย|3 am|wake up|middle of the night|凌晨|半夜醒/.test(q)) {
     return {
       text: {
-        th: `การตื่นช่วงตี 2–3 มักเกิดจากอุณหภูมิห้อง น้ำตาลในเลือดแกว่ง หรือแอลกอฮอล์/น้ำก่อนนอนค่ะ${deviceTag} ถ้าตื่นกลางดึกให้ทำตามกฎ 3 ข้อนี้:`,
+        th: `การตื่นช่วงตี 2–3 มักเกิดจากอุณหภูมิห้อง น้ำตาลในเลือดแกว่ง หรือแอลกอฮอล์/น้ำก่อนนอนครับ${deviceTag} ถ้าตื่นกลางดึกให้ทำตามกฎ 3 ข้อนี้:`,
         en: `3 AM awakenings often tie back to room warmth, glucose dips, or late fluids/alcohol${deviceTag}. Follow this calm 3-step protocol:`,
         zh: `凌晨 2–3 点醒来常与室温偏高、夜间血糖波动或睡前饮酒/饮水有关${deviceTag}。建议按以下 3 步应对：`,
       }[locale],
@@ -272,7 +272,7 @@ export function generateSleepAiReply(
   if (/แอลกอฮอล์|เหล้า|เบียร์|ไวน์|มื้อดึก|หิว|alcohol|wine|beer|dinner|hungry|酒|夜宵/.test(q)) {
     return {
       text: {
-        th: `แอลกอฮอล์และมื้อดึกหนัก ๆ ทำให้อุณหภูมิแกนกลางสูงและลดช่วง REM ค่ะ${deviceTag} คืนนี้แนะนำปรับสมดุลเบา ๆ ดังนี้:`,
+        th: `แอลกอฮอล์และมื้อดึกหนัก ๆ ทำให้อุณหภูมิแกนกลางสูงและลดช่วง REM ครับ${deviceTag} คืนนี้แนะนำปรับสมดุลเบา ๆ ดังนี้:`,
         en: `Alcohol and heavy late meals elevate core temperature and fragment REM${deviceTag}. Rebalance tonight with these steps:`,
         zh: `酒精与油腻夜宵会升高核心体温并压缩 REM 睡眠${deviceTag}。今晚建议这样温和缓解：`,
       }[locale],
@@ -307,7 +307,7 @@ export function generateSleepAiReply(
   // 6. Wide awake at 1 AM / general bedtime plan
   return {
     text: {
-      th: `รับทราบค่ะ${deviceTag} ยิ่งพยายามบังคับให้หลับ สมองจะยิ่งตื่นตัว — ลองปล่อยความคาดหวังแล้วทำตามแผนปลอบประสาท 15 นาทีนี้ของ SON Sleep AI นะคะ:`,
+      th: `รับทราบครับ${deviceTag} ยิ่งพยายามบังคับให้หลับ สมองจะยิ่งตื่นตัว — ลองปล่อยความคาดหวังแล้วทำตามแผนปลอบประสาท 15 นาทีนี้ของ SON Sleep AI นะครับ:`,
       en: `Got it${deviceTag}. Trying harder to force sleep wakes the brain up—drop the pressure and follow this 15-minute SON wind-down:`,
       zh: `收到${deviceTag}。越强迫自己睡着大脑反而越清醒——放下压力，跟随这套 15 分钟 SON 晚安舒缓流程：`,
     }[locale],
