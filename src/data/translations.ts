@@ -141,12 +141,12 @@ export interface CopyBundle {
 export const COPY: Record<Locale, CopyBundle> = {
   th: {
     nav: {
-      method: "10 ศาสตร์การนอน",
-      experience: "ประสบการณ์อีเวนต์",
+      method: "10 ศาสตร์",
+      experience: "อีเวนต์ 4 ชม.",
       sleepAi: "SON Sleep AI",
       packages: "แพ็กเกจ",
-      collection: "ผลิตภัณฑ์ & คอนเทนต์",
-      reserve: "จองสิทธิ์รอบแรก",
+      collection: "ผลิตภัณฑ์",
+      reserve: "จองสิทธิ์",
     },
     hero: {
       kicker: "SON WELLNESS · FLAGSHIP EXPERIENCE",

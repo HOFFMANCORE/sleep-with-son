@@ -199,7 +199,7 @@ export default function SleepAiSection({
   };
 
   // Ring stroke calculation for Score 84
-  const radius = 40;
+  const radius = 48;
   const circumference = 2 * Math.PI * radius;
   const scoreProgress = circumference * (1 - 0.84);
 
@@ -433,18 +433,18 @@ export default function SleepAiSection({
 
             <div className="device-score-row">
               <div className="score-ring" aria-label="Sleep score 84">
-                <svg width="98" height="98" viewBox="0 0 98 98">
+                <svg width="116" height="116" viewBox="0 0 116 116">
                   <circle
-                    cx="49"
-                    cy="49"
+                    cx="58"
+                    cy="58"
                     r={radius}
                     fill="none"
                     stroke="rgba(243, 237, 226, 0.1)"
                     strokeWidth="6"
                   />
                   <circle
-                    cx="49"
-                    cy="49"
+                    cx="58"
+                    cy="58"
                     r={radius}
                     fill="none"
                     stroke="#c9a86a"
@@ -452,7 +452,7 @@ export default function SleepAiSection({
                     strokeDasharray={circumference}
                     strokeDashoffset={scoreProgress}
                     strokeLinecap="round"
-                    transform="rotate(-90 49 49)"
+                    transform="rotate(-90 58 58)"
                   />
                 </svg>
                 <div className="score-ring-text">
