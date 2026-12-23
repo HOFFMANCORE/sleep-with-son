@@ -1,8 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Activity, CheckCircle2, Moon, Play, RotateCcw, Square } from "lucide-react";
+import Link from "next/link";
+import {
+  Activity,
+  ArrowRight,
+  CheckCircle2,
+  Moon,
+  Play,
+  RotateCcw,
+  Square,
+  Utensils,
+  Watch,
+} from "lucide-react";
 import { COPY, type Locale } from "@/data/translations";
+import {
+  DEFAULT_TELEMETRY,
+  QUIZ_QUESTIONS,
+  getWearableById,
+  type WearablePreset,
+} from "@/data/wearables";
+import { useWearableStorage } from "@/hooks/useSleepStorage";
+import WearableMockupModal from "./WearableMockupModal";
 
 interface SleepAiSectionProps {
   locale: Locale;
@@ -11,109 +30,52 @@ interface SleepAiSectionProps {
 
 type BreathPhase = "idle" | "inhale" | "hold" | "exhale";
 
-interface QuizQuestion {
-  id: string;
-  q: Record<Locale, string>;
-  options: { label: Record<Locale, string>; score: number }[];
-}
-
-const QUIZ_QUESTIONS: QuizQuestion[] = [
+const EXTRA_COPY: Record<
+  Locale,
   {
-    id: "latency",
-    q: {
-      th: "1. ปกติใช้เวลานานแค่ไหนกว่าจะหลับหลังปิดไฟ?",
-      en: "1. How long does it usually take you to fall asleep?",
-      zh: "1. 关灯后通常需要多久才能入睡？",
-    },
-    options: [
-      {
-        label: { th: "ไม่เกิน 15 นาที หลับง่ายสบาย ๆ", en: "Under 15 minutes", zh: "15 分钟以内，轻松入睡" },
-        score: 25,
-      },
-      {
-        label: { th: "ประมาณ 20–40 นาที ยังพอคิดเรื่องต่าง ๆ อยู่บ้าง", en: "20–40 minutes with mild thoughts", zh: "20–40 分钟，思绪略活跃" },
-        score: 16,
-      },
-      {
-        label: { th: "เกิน 45 นาทีขึ้นไป พลิกตัวไปมา", en: "Over 45 minutes, restless", zh: "超过 45 分钟，辗转难眠" },
-        score: 8,
-      },
-    ],
+    connectBtn: string;
+    switchBtn: string;
+    demoConnected: string;
+    unpairedHint: string;
+    openLabBtn: string;
+    openNutritionBtn: string;
+  }
+> = {
+  th: {
+    connectBtn: "เชื่อมต่อ Smartwatch / อุปกรณ์สุขภาพ (Demo)",
+    switchBtn: "เปลี่ยนอุปกรณ์",
+    demoConnected: "เชื่อมต่อแล้ว · Demo",
+    unpairedHint: "จำลองการเชื่อมต่อ Apple Watch, Garmin, Oura, Fitbit หรือ EEG",
+    openLabBtn: "เปิด SON Sleep Lab เต็มรูปแบบ",
+    openNutritionBtn: "คู่มือโภชนาการการนอน",
   },
-  {
-    id: "screen",
-    q: {
-      th: "2. ช่วง 1 ชั่วโมงก่อนเข้านอน คุณมักทำอะไรเป็นประจำ?",
-      en: "2. What is your usual habit in the hour before bed?",
-      zh: "2. 睡前一小时您通常在做什么？",
-    },
-    options: [
-      {
-        label: { th: "หรี่ไฟ อ่านหนังสือ หรือผ่อนคลายแบบไม่ดูจอ", en: "Dim lights, reading, or screen-free unwind", zh: "调暗灯光、阅读或远离电子屏幕" },
-        score: 25,
-      },
-      {
-        label: { th: "เช็กมือถือ/ดูซีรีส์นิดหน่อยก่อนวาง", en: "Light phone scrolling before bed", zh: "刷一会儿手机或看剧" },
-        score: 15,
-      },
-      {
-        label: { th: "ตอบงานและไถฟีดจนหลับคามือถือ", en: "Answering work & scrolling until exhausted", zh: "处理工作或刷手机直到眼皮打架" },
-        score: 7,
-      },
-    ],
+  en: {
+    connectBtn: "Connect Smartwatch / Health Device (Demo)",
+    switchBtn: "Switch Device",
+    demoConnected: "Connected · Demo",
+    unpairedHint: "Simulate pairing Apple Watch, Garmin, Oura, Fitbit, or EEG",
+    openLabBtn: "Open Full SON Sleep Lab",
+    openNutritionBtn: "Sleep Nutrition Lab",
   },
-  {
-    id: "morning",
-    q: {
-      th: "3. ความรู้สึกตอนตื่นนอนตอนเช้าเป็นอย่างไร?",
-      en: "3. How do you usually feel upon waking?",
-      zh: "3. 早晨醒来时的状态如何？",
-    },
-    options: [
-      {
-        label: { th: "สดชื่น ตื่นเต็มตาพร้อมเริ่มวันใหม่", en: "Refreshed and clear-headed", zh: "神清气爽，精力充沛" },
-        score: 25,
-      },
-      {
-        label: { th: "งัวเงียช่วงแรก ต้องพึ่งกาแฟถึงจะตื่น", en: "Groggy until caffeine kicks in", zh: "略显困倦，需要咖啡提神" },
-        score: 15,
-      },
-      {
-        label: { th: "นอนครบชั่วโมงแต่ยังรู้สึกเหนื่อยล้า", en: "Still exhausted despite enough hours", zh: "睡够时长却依然疲惫" },
-        score: 8,
-      },
-    ],
+  zh: {
+    connectBtn: "连接智能手表 / 健康设备 (演示)",
+    switchBtn: "切换设备",
+    demoConnected: "已连接 · 演示",
+    unpairedHint: "模拟连接 Apple Watch、Garmin、Oura、Fitbit 或 EEG 头环",
+    openLabBtn: "打开完整版 SON 睡眠实验室",
+    openNutritionBtn: "进入睡眠营养指南",
   },
-  {
-    id: "goal",
-    q: {
-      th: "4. เป้าหมายหลักที่คุณอยากได้จากการดูแลการนอนคืออะไร?",
-      en: "4. What is your primary sleep wellness goal?",
-      zh: "4. 您最希望通过睡眠疗愈获得什么改善？",
-    },
-    options: [
-      {
-        label: { th: "อยากหลับเร็วขึ้นและหยุดคิดวนเรื่องงานก่อนนอน", en: "Fall asleep faster & quiet racing thoughts", zh: "更快入睡，放下睡前工作焦虑" },
-        score: 20,
-      },
-      {
-        label: { th: "อยากเพิ่ม Deep Sleep ตื่นมาฟื้นฟูร่างกายเต็มที่", en: "Deeper physical recovery & waking refreshed", zh: "提升深睡比例，醒来真正恢复精力" },
-        score: 22,
-      },
-      {
-        label: { th: "อยากสร้างกิจวัตรผ่อนคลายระดับพรีเมียมทุกค่ำคืน", en: "Build a calming luxury nightly ritual", zh: "建立专属的五星级每晚放松仪式" },
-        score: 25,
-      },
-    ],
-  },
-];
+};
 
 export default function SleepAiSection({
   locale,
   onOpenReserve,
 }: SleepAiSectionProps) {
   const t = COPY[locale].ai;
+  const ex = EXTRA_COPY[locale];
   const [activeTab, setActiveTab] = useState<"breath" | "quiz">("breath");
+  const [wearableModalOpen, setWearableModalOpen] = useState(false);
+  const [connectedId, setConnectedId] = useWearableStorage();
 
   // 4-7-8 Breathing Pacer state
   const [running, setRunning] = useState(false);
@@ -123,6 +85,10 @@ export default function SleepAiSection({
 
   // Sleep Readiness Quiz state
   const [answers, setAnswers] = useState<Record<string, number>>({});
+
+  const handleSelectDevice = (device: WearablePreset | null) => {
+    setConnectedId(device ? device.id : null);
+  };
 
   useEffect(() => {
     if (!running) return;
@@ -198,10 +164,16 @@ export default function SleepAiSection({
     }[locale];
   };
 
-  // Ring stroke calculation for Score 84
+  const activeDevice = getWearableById(connectedId);
+  const displayScore = activeDevice ? activeDevice.score : DEFAULT_TELEMETRY.score;
+  const displaySleep = activeDevice ? activeDevice.totalSleep : DEFAULT_TELEMETRY.totalSleep;
+  const displayHr = activeDevice ? activeDevice.restingHr : DEFAULT_TELEMETRY.restingHr;
+  const displayStages = activeDevice ? activeDevice.stages : DEFAULT_TELEMETRY.stages;
+
+  // Ring stroke calculation
   const radius = 48;
   const circumference = 2 * Math.PI * radius;
-  const scoreProgress = circumference * (1 - 0.84);
+  const scoreProgress = circumference * (1 - displayScore / 100);
 
   return (
     <section id="sleep-ai" className="section" aria-labelledby="ai-heading">
@@ -408,10 +380,32 @@ export default function SleepAiSection({
                   )}
                 </div>
               )}
+
+              {/* Direct links to dedicated interactive pages */}
+              <div className="ai-cta-strip">
+                <Link
+                  href="/sleep-lab"
+                  id="ai-open-sleeplab-btn"
+                  className="btn-secondary"
+                  style={{ fontSize: "0.84rem", padding: "0.7rem 1.15rem" }}
+                >
+                  {ex.openLabBtn}
+                  <ArrowRight size={15} />
+                </Link>
+                <Link
+                  href="/nutrition"
+                  id="ai-open-nutrition-btn"
+                  className="btn-ghost"
+                  style={{ paddingLeft: "0.35rem" }}
+                >
+                  <Utensils size={15} />
+                  {ex.openNutritionBtn}
+                </Link>
+              </div>
             </div>
           </div>
 
-          {/* SON Sleep AI App Concept Device */}
+          {/* SON Sleep AI App Concept Device + Interactive Smartwatch Mockup */}
           <div className="sleep-ai-device">
             <div className="device-top">
               <div>
@@ -423,7 +417,7 @@ export default function SleepAiSection({
                     color: "var(--gold)",
                   }}
                 >
-                  SON SLEEP AI · CONCEPT
+                  SON SLEEP AI · {activeDevice ? activeDevice.name : "CONCEPT"}
                 </div>
                 <div className="device-greeting">{t.deviceGreeting}</div>
                 <div className="device-sub">{t.devicePrompt}</div>
@@ -431,8 +425,41 @@ export default function SleepAiSection({
               <Moon size={22} style={{ color: "var(--gold)" }} />
             </div>
 
+            {/* Smartwatch / Health Device Connect Mockup Bar */}
+            <div className="wearable-bar">
+              <div className="wearable-status">
+                <Watch size={18} style={{ color: "var(--gold)", flexShrink: 0 }} />
+                <div>
+                  {activeDevice ? (
+                    <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                      <strong style={{ fontSize: "0.86rem" }}>{activeDevice.name}</strong>
+                      <span className="wearable-status-badge">
+                        <CheckCircle2 size={11} />
+                        {ex.demoConnected}
+                      </span>
+                    </div>
+                  ) : (
+                    <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
+                      {ex.unpairedHint}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <button
+                id="wearable-connect-trigger"
+                type="button"
+                className={activeDevice ? "btn-secondary" : "btn-primary"}
+                style={{ padding: "0.52rem 0.95rem", fontSize: "0.8rem" }}
+                onClick={() => setWearableModalOpen(true)}
+              >
+                <Watch size={14} />
+                {activeDevice ? ex.switchBtn : ex.connectBtn}
+              </button>
+            </div>
+
             <div className="device-score-row">
-              <div className="score-ring" aria-label="Sleep score 84">
+              <div className="score-ring" aria-label={`Sleep score ${displayScore}`}>
                 <svg width="116" height="116" viewBox="0 0 116 116">
                   <circle
                     cx="58"
@@ -453,10 +480,11 @@ export default function SleepAiSection({
                     strokeDashoffset={scoreProgress}
                     strokeLinecap="round"
                     transform="rotate(-90 58 58)"
+                    style={{ transition: "stroke-dashoffset 0.6s ease" }}
                   />
                 </svg>
                 <div className="score-ring-text">
-                  <div className="score-ring-val">84</div>
+                  <div className="score-ring-val">{displayScore}</div>
                   <div className="score-ring-lbl">{t.deviceScoreLabel}</div>
                 </div>
               </div>
@@ -464,11 +492,11 @@ export default function SleepAiSection({
               <div className="device-stats">
                 <div className="stat-box">
                   <div className="stat-box-lbl">{t.deviceTotalSleep}</div>
-                  <div className="stat-box-val">7h 42m</div>
+                  <div className="stat-box-val">{displaySleep}</div>
                 </div>
                 <div className="stat-box">
                   <div className="stat-box-lbl">{t.deviceRestingHr}</div>
-                  <div className="stat-box-val">58 bpm</div>
+                  <div className="stat-box-val">{displayHr}</div>
                 </div>
               </div>
             </div>
@@ -484,36 +512,52 @@ export default function SleepAiSection({
                 }}
               >
                 <span>23:00</span>
-                <span>03:00</span>
+                <span>
+                  {activeDevice
+                    ? `${activeDevice.extraLabel[locale]}: ${activeDevice.extraValue}`
+                    : "03:00"}
+                </span>
                 <span>06:42</span>
               </div>
               <div className="sleep-stage-bar" aria-label="Sleep stage distribution">
-                <span style={{ width: "8%", background: "#b87e66" }} title="Awake" />
-                <span style={{ width: "44%", background: "#8aa392" }} title="Light" />
-                <span style={{ width: "24%", background: "#c9a86a" }} title="REM" />
-                <span style={{ width: "24%", background: "#f3ede2" }} title="Deep" />
+                <span
+                  style={{ width: `${displayStages.awake}%`, background: "#b87e66", transition: "width 0.45s ease" }}
+                  title="Awake"
+                />
+                <span
+                  style={{ width: `${displayStages.light}%`, background: "#8aa392", transition: "width 0.45s ease" }}
+                  title="Light"
+                />
+                <span
+                  style={{ width: `${displayStages.rem}%`, background: "#c9a86a", transition: "width 0.45s ease" }}
+                  title="REM"
+                />
+                <span
+                  style={{ width: `${displayStages.deep}%`, background: "#f3ede2", transition: "width 0.45s ease" }}
+                  title="Deep"
+                />
               </div>
               <div className="stage-legend">
                 <span>
                   <i className="stage-dot" style={{ background: "#b87e66" }} />
-                  Awake 8%
+                  Awake {displayStages.awake}%
                 </span>
                 <span>
                   <i className="stage-dot" style={{ background: "#8aa392" }} />
-                  Light 44%
+                  Light {displayStages.light}%
                 </span>
                 <span>
                   <i className="stage-dot" style={{ background: "#c9a86a" }} />
-                  REM 24%
+                  REM {displayStages.rem}%
                 </span>
                 <span>
                   <i className="stage-dot" style={{ background: "#f3ede2" }} />
-                  Deep 24%
+                  Deep {displayStages.deep}%
                 </span>
               </div>
             </div>
 
-            {/* Tonight's Session Card */}
+            {/* Tonight's Session / Live Insight Card */}
             <div
               style={{
                 padding: "1rem 1.25rem",
@@ -528,10 +572,10 @@ export default function SleepAiSection({
             >
               <div>
                 <div style={{ fontSize: "0.92rem", fontWeight: 500, color: "var(--text-primary)" }}>
-                  {t.deviceTonight}
+                  {activeDevice ? `AI Insight · ${activeDevice.name}` : t.deviceTonight}
                 </div>
-                <div style={{ fontSize: "0.8rem", color: "var(--gold)", marginTop: "0.15rem" }}>
-                  {t.deviceSession}
+                <div style={{ fontSize: "0.8rem", color: "var(--gold-light)", marginTop: "0.2rem", lineHeight: 1.5 }}>
+                  {activeDevice ? activeDevice.aiInsight[locale] : t.deviceSession}
                 </div>
               </div>
               <Activity size={18} style={{ color: "var(--gold)", flexShrink: 0 }} />
@@ -572,6 +616,14 @@ export default function SleepAiSection({
           </div>
         </div>
       </div>
+
+      <WearableMockupModal
+        open={wearableModalOpen}
+        locale={locale}
+        connectedId={connectedId}
+        onSelectDevice={handleSelectDevice}
+        onClose={() => setWearableModalOpen(false)}
+      />
     </section>
   );
 }

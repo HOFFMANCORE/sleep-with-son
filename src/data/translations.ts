@@ -2,8 +2,11 @@ export type Locale = "th" | "en" | "zh";
 
 export interface CopyBundle {
   nav: {
+    home: string;
     method: string;
     experience: string;
+    sleepLab: string;
+    nutrition: string;
     sleepAi: string;
     packages: string;
     collection: string;
@@ -13,10 +16,13 @@ export interface CopyBundle {
     kicker: string;
     titleEn: string;
     titleLocal: string;
+    keywords: [string, string, string];
     motto: string;
     description: string;
     primaryCta: string;
     secondaryCta: string;
+    shortcutLab: string;
+    shortcutNutrition: string;
     metric1Val: string;
     metric1Label: string;
     metric2Val: string;
@@ -141,8 +147,11 @@ export interface CopyBundle {
 export const COPY: Record<Locale, CopyBundle> = {
   th: {
     nav: {
+      home: "หน้าแรก",
       method: "10 ศาสตร์",
       experience: "อีเวนต์ 4 ชม.",
+      sleepLab: "Sleep Lab",
+      nutrition: "โภชนาการ",
       sleepAi: "SON Sleep AI",
       packages: "แพ็กเกจ",
       collection: "ผลิตภัณฑ์",
@@ -152,11 +161,14 @@ export const COPY: Record<Locale, CopyBundle> = {
       kicker: "SON WELLNESS · FLAGSHIP EXPERIENCE",
       titleEn: "SLEEP WITH SON",
       titleLocal: "มานอนกับพี่สน",
+      keywords: ["หลับลึก.", "ตื่นชัด.", "ใช้ชีวิตให้สุด."],
       motto: "Rest Better. Live Better. — เปลี่ยนการนอนให้เป็นศิลปะแห่งการใช้ชีวิต",
       description:
         "เวิร์กช็อปและประสบการณ์ดูแลการนอนหลับแบบองค์รวมโดย สน ยุกต์ ส่งไพศาล ผสานศาสตร์การพักผ่อน 10 แขนง เสียงบำบัดระดับ 5 ดาว และเทคโนโลยี SON Sleep AI เพื่อคืนคุณภาพการหลับลึกให้ชีวิตคุณ",
       primaryCta: "จองสิทธิ์เข้าร่วมรอบแรก",
-      secondaryCta: "ทดลองฝึกหายใจก่อนนอน",
+      secondaryCta: "เข้า SON Sleep Lab",
+      shortcutLab: "เชื่อม Smartwatch (Demo) & ฝึกหายใจ",
+      shortcutNutrition: "คู่มือโภชนาการและเวลาอาหารก่อนนอน",
       metric1Val: "10 ศาสตร์",
       metric1Label: "SON Sleep Method ครบวงจรกาย-ใจ-เทคโนโลยี",
       metric2Val: "4 ชั่วโมง",
@@ -313,8 +325,11 @@ export const COPY: Record<Locale, CopyBundle> = {
 
   en: {
     nav: {
+      home: "Home",
       method: "10 Pillars",
       experience: "The Event",
+      sleepLab: "Sleep Lab",
+      nutrition: "Nutrition",
       sleepAi: "SON Sleep AI",
       packages: "Packages",
       collection: "Collection",
@@ -324,11 +339,14 @@ export const COPY: Record<Locale, CopyBundle> = {
       kicker: "SON WELLNESS · FLAGSHIP EXPERIENCE",
       titleEn: "SLEEP WITH SON",
       titleLocal: "มานอนกับพี่สน",
+      keywords: ["Sleep Deep.", "Wake Sharp.", "Live Fully."],
       motto: "Rest Better. Live Better. — Elevating sleep into the art of living.",
       description:
         "A signature holistic sleep wellness experience led by Son Yuke Songpaisan—uniting the 10-pillar SON Sleep Method, five-star sound healing immersion, and SON Sleep AI to restore truly restorative nights.",
       primaryCta: "Reserve Priority Access",
-      secondaryCta: "Try Guided Breathing",
+      secondaryCta: "Open SON Sleep Lab",
+      shortcutLab: "Smartwatch Demo & Breathing Studio",
+      shortcutNutrition: "Sleep Nutrition & Cutoff Clock",
       metric1Val: "10 Pillars",
       metric1Label: "Comprehensive SON Sleep Method curriculum",
       metric2Val: "4 Hours",
@@ -485,8 +503,11 @@ export const COPY: Record<Locale, CopyBundle> = {
 
   zh: {
     nav: {
-      method: "十大睡眠体系",
+      home: "首页",
+      method: "十大体系",
       experience: "沉浸体验",
+      sleepLab: "睡眠实验室",
+      nutrition: "睡眠营养",
       sleepAi: "SON 睡眠 AI",
       packages: "尊享套餐",
       collection: "睡眠好物",
@@ -496,11 +517,14 @@ export const COPY: Record<Locale, CopyBundle> = {
       kicker: "SON WELLNESS · 泰国奢华疗愈旗舰体验",
       titleEn: "SLEEP WITH SON",
       titleLocal: "与SON一起好好睡",
+      keywords: ["深度好眠.", "清醒焕新.", "掌控人生."],
       motto: "Rest Better. Live Better. — 让睡眠成为一门精致的生活艺术",
       description:
         "由泰国知名演员颂恩·宋帕山（Son Yuke）倾力领衔的整体睡眠疗愈项目「SON 深度睡眠疗愈之旅」，融合十大睡眠科学体系、五星级颂钵声浴与 SON Sleep AI 智能陪伴，带您重拾深睡力量。",
       primaryCta: "预约首场优先席位",
-      secondaryCta: "立即体验睡前呼吸",
+      secondaryCta: "进入 SON 睡眠实验室",
+      shortcutLab: "智能手表模拟连接 & 呼吸练习",
+      shortcutNutrition: "助眠营养与饮食节律计算器",
       metric1Val: "10 大体系",
       metric1Label: "SON Sleep Method 身心与科技融合课程",
       metric2Val: "4 小时",

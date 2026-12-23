@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Handshake } from "lucide-react";
-import { COPY, type Locale } from "@/data/translations";
+import { COPY } from "@/data/translations";
+import { useLocale } from "@/context/LocaleContext";
 import Navbar from "./Navbar";
 import HeroSection from "./HeroSection";
 import MethodSection from "./MethodSection";
@@ -15,7 +16,7 @@ import ReserveModal from "./ReserveModal";
 import Footer from "./Footer";
 
 export default function HomePageClient() {
-  const [locale, setLocale] = useState<Locale>("th");
+  const { locale } = useLocale();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"member" | "sponsor">("member");
   const [selectedPackage, setSelectedPackage] = useState<string | undefined>(
@@ -38,11 +39,7 @@ export default function HomePageClient() {
 
   return (
     <>
-      <Navbar
-        locale={locale}
-        onLocaleChange={setLocale}
-        onOpenReserve={openReserve}
-      />
+      <Navbar onOpenReserve={openReserve} />
 
       <main>
         <HeroSection locale={locale} onOpenReserve={openReserve} />

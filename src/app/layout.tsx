@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { K2D } from "next/font/google";
+import { LocaleProvider } from "@/context/LocaleContext";
 import "./globals.css";
 
 const k2d = K2D({
@@ -18,11 +19,11 @@ export const metadata: Metadata = {
   ),
   title: "SLEEP WITH SON — มานอนกับพี่สน | SON WELLNESS",
   description:
-    "เปลี่ยนการนอนให้เป็นศิลปะแห่งการใช้ชีวิต เวิร์กช็อปและประสบการณ์ดูแลการนอนหลับแบบองค์รวมโดย สน ยุกต์ ส่งไพศาล ผสาน 10 ศาสตร์ SON Sleep Method และเทคโนโลยี SON Sleep AI",
+    "หลับลึก. ตื่นชัด. ใช้ชีวิตให้สุด. ประสบการณ์ดูแลการนอนหลับแบบองค์รวมโดย สน ยุกต์ ส่งไพศาล พร้อม SON Sleep Lab, คู่มือโภชนาการการนอน และ SON Sleep AI",
   openGraph: {
     title: "SLEEP WITH SON — มานอนกับพี่สน | SON WELLNESS",
     description:
-      "Rest Better. Live Better. ประสบการณ์ดูแลการนอนหลับแบบองค์รวมระดับ 5 ดาว โดย สน ยุกต์ ส่งไพศาล",
+      "Rest Better. Live Better. หลับลึก. ตื่นชัด. ใช้ชีวิตให้สุด. โดย สน ยุกต์ ส่งไพศาล",
     type: "website",
     locale: "th_TH",
     images: ["/images/hero-sanctuary.webp"],
@@ -36,7 +37,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="th" className={k2d.variable}>
-      <body>{children}</body>
+      <body>
+        <LocaleProvider>{children}</LocaleProvider>
+      </body>
     </html>
   );
 }

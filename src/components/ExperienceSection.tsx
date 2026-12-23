@@ -29,8 +29,8 @@ export default function ExperienceSection({ locale }: ExperienceSectionProps) {
           <div className="experience-visual-col">
             <div className="editorial-photo" style={{ aspectRatio: "4 / 3" }}>
               <Image
-                src="/images/son-breathwork.webp"
-                alt="Son Yuke leading serene breathwork and sound healing meditation"
+                src="/images/son-sound-bath.webp"
+                alt="Son Yuke playing a hand-hammered Tibetan singing bowl by warm candlelight"
                 fill
                 loading="eager"
                 sizes="(max-width: 1024px) 100vw, 500px"

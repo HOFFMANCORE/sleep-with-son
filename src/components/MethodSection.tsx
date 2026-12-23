@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { COPY, type Locale } from "@/data/translations";
 import { SLEEP_DISCIPLINES } from "@/data/sleepMethod";
 
@@ -14,6 +15,32 @@ export default function MethodSection({ locale }: MethodSectionProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const t = COPY[locale].method;
   const current = SLEEP_DISCIPLINES[selectedIndex];
+
+  const getInteractiveLink = (num: string) => {
+    if (num === "08") {
+      return {
+        href: "/nutrition",
+        label: {
+          th: "เปิดคู่มือโภชนาการและเครื่องคำนวณเวลากิน-ดื่ม",
+          en: "Open Interactive Sleep Nutrition & Cutoff Calculator",
+          zh: "打开互动睡眠营养与饮食时间计算器",
+        }[locale],
+      };
+    }
+    if (num === "02" || num === "10") {
+      return {
+        href: "/sleep-lab",
+        label: {
+          th: "ทดลองใน SON Sleep Lab (เชื่อม Smartwatch Mockup & ฝึกหายใจ)",
+          en: "Try in SON Sleep Lab (Smartwatch Demo & Breathing Studio)",
+          zh: "前往 SON 睡眠实验室体验（手表模拟连接与呼吸训练）",
+        }[locale],
+      };
+    }
+    return null;
+  };
+
+  const interactiveCta = getInteractiveLink(current.number);
 
   return (
     <section id="method" className="section" aria-labelledby="method-heading">
@@ -113,6 +140,16 @@ export default function MethodSection({ locale }: MethodSectionProps) {
                   </span>
                 ))}
               </div>
+
+              {interactiveCta && (
+                <div style={{ marginTop: "1rem" }}>
+                  <Link href={interactiveCta.href} className="btn-ghost">
+                    {interactiveCta.label}
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
+              )}
+
               <p className="disclaimer-note">{t.note}</p>
             </div>
           </div>

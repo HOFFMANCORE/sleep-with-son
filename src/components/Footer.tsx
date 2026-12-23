@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { COPY, type Locale } from "@/data/translations";
 
 interface FooterProps {
@@ -16,12 +17,12 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <div className="brand-mark">
+            <Link href="/" className="brand-mark">
               <span className="brand-mark-top">
                 <strong>SON</strong> WELLNESS
               </span>
               <span className="brand-mark-sub">SLEEP WITH SON · มานอนกับพี่สน</span>
-            </div>
+            </Link>
             <p
               style={{
                 color: "var(--text-secondary)",
@@ -56,24 +57,29 @@ export default function Footer({ locale, onOpenSponsor }: FooterProps) {
               }}
             >
               <li>
-                <a href="#method" className="nav-link">
+                <Link href="/" className="nav-link">
+                  {nav.home}
+                </Link>
+              </li>
+              <li>
+                <Link href="/#method" className="nav-link">
                   {nav.method}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#experience" className="nav-link">
-                  {nav.experience}
-                </a>
+                <Link href="/sleep-lab" className="nav-link">
+                  {nav.sleepLab}
+                </Link>
               </li>
               <li>
-                <a href="#sleep-ai" className="nav-link">
-                  {nav.sleepAi}
-                </a>
+                <Link href="/nutrition" className="nav-link">
+                  {nav.nutrition}
+                </Link>
               </li>
               <li>
-                <a href="#packages" className="nav-link">
+                <Link href="/#packages" className="nav-link">
                   {nav.packages}
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

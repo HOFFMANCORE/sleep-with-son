@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Wind } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Utensils, Watch, Wind } from "lucide-react";
 import { COPY, type Locale } from "@/data/translations";
 
 interface HeroSectionProps {
@@ -32,6 +33,20 @@ export default function HeroSection({
         <div className="container hero-grid">
           <div>
             <span className="kicker">{h.kicker}</span>
+
+            {/* Sharp Punchy Keyword Display */}
+            <div className="hero-keywords" aria-label="Brand keywords">
+              <span>{h.keywords[0]}</span>
+              <span className="hero-keyword-sep" aria-hidden="true">
+                /
+              </span>
+              <strong>{h.keywords[1]}</strong>
+              <span className="hero-keyword-sep" aria-hidden="true">
+                /
+              </span>
+              <span>{h.keywords[2]}</span>
+            </div>
+
             <h1 className="hero-title-en">
               <span className="w-thin">SLEEP </span>
               <strong>WITH SON</strong>
@@ -63,14 +78,26 @@ export default function HeroSection({
                 {h.primaryCta}
                 <ArrowRight size={16} />
               </button>
-              <a
-                id="hero-breathing-link"
-                href="#sleep-ai"
+              <Link
+                id="hero-sleeplab-link"
+                href="/sleep-lab"
                 className="btn-secondary"
               >
                 <Wind size={16} />
                 {h.secondaryCta}
-              </a>
+              </Link>
+            </div>
+
+            {/* Direct interactive feature entries */}
+            <div className="hero-feature-shortcuts">
+              <Link href="/sleep-lab" className="hero-shortcut-link" id="hero-shortcut-lab">
+                <Watch size={15} style={{ color: "var(--gold)", flexShrink: 0 }} />
+                <span>{h.shortcutLab}</span>
+              </Link>
+              <Link href="/nutrition" className="hero-shortcut-link" id="hero-shortcut-nutrition">
+                <Utensils size={15} style={{ color: "var(--gold)", flexShrink: 0 }} />
+                <span>{h.shortcutNutrition}</span>
+              </Link>
             </div>
 
             <div className="hero-metrics">
@@ -89,16 +116,27 @@ export default function HeroSection({
             </div>
           </div>
 
+          {/* Frameless Dimensional Transparent Cutout Stage */}
           <div className="hero-portrait-col">
-            <div className="hero-portrait-frame">
+            <div className="hero-cutout-stage">
+              <div className="hero-cutout-glow" aria-hidden="true" />
+              <div className="hero-cutout-halo-ring" aria-hidden="true" />
+              <div className="hero-watermark" aria-hidden="true">
+                <span className="hero-watermark-top">SLEEP</span>
+                <span className="hero-watermark-bottom">SON</span>
+              </div>
+
               <Image
-                src="/images/son-portrait.webp"
+                src="/images/son-hero-cutout.webp"
                 alt="Son Yuke Songpaisan — Celebrity Wellness & Sleep Coach"
-                fill
+                width={642}
+                height={1080}
+                className="hero-cutout-figure"
                 priority
-                sizes="(max-width: 820px) 100vw, 440px"
               />
-              <div className="hero-portrait-caption">
+
+              <div className="hero-cutout-floor" aria-hidden="true" />
+              <div className="hero-cutout-signature">
                 <div>
                   <div className="portrait-name">
                     <span className="w-light">Son Yuke </span>
@@ -125,8 +163,8 @@ export default function HeroSection({
           <div className="vision-image-stack">
             <div className="editorial-photo" style={{ aspectRatio: "4 / 5" }}>
               <Image
-                src="/images/sound-healing.webp"
-                alt="Antique Tibetan singing bowls and warm beeswax candles"
+                src="/images/son-sleep-yoga.webp"
+                alt="Son Yuke demonstrating gentle bedtime stretching and sleep yoga"
                 fill
                 loading="eager"
                 sizes="(max-width: 1024px) 50vw, 280px"
@@ -137,8 +175,8 @@ export default function HeroSection({
               style={{ aspectRatio: "4 / 5" }}
             >
               <Image
-                src="/images/aroma-ritual.webp"
-                alt="Essential sleep oil, dried lavender, and warm chamomile tea"
+                src="/images/son-tea-ritual.webp"
+                alt="Son Yuke enjoying warm chamomile herbal tea before sleep"
                 fill
                 loading="eager"
                 sizes="(max-width: 1024px) 50vw, 280px"

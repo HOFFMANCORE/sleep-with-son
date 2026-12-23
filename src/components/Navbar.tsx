@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { COPY, type Locale } from "@/data/translations";
+import { useLocale } from "@/context/LocaleContext";
 
 interface NavbarProps {
-  locale: Locale;
-  onLocaleChange: (next: Locale) => void;
   onOpenReserve: (packageName?: string) => void;
 }
 
@@ -16,42 +17,52 @@ const LOCALES: { code: Locale; label: string }[] = [
   { code: "zh", label: "中文" },
 ];
 
-export default function Navbar({
-  locale,
-  onLocaleChange,
-  onOpenReserve,
-}: NavbarProps) {
+export default function Navbar({ onOpenReserve }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { locale, setLocale } = useLocale();
+  const pathname = usePathname();
   const t = COPY[locale].nav;
 
   const links = [
-    { href: "#method", label: t.method },
-    { href: "#experience", label: t.experience },
-    { href: "#sleep-ai", label: t.sleepAi },
-    { href: "#packages", label: t.packages },
-    { href: "#collection", label: t.collection },
+    { href: "/", label: t.home, isRoute: true },
+    { href: "/#method", label: t.method, isRoute: false },
+    { href: "/sleep-lab", label: t.sleepLab, isRoute: true },
+    { href: "/nutrition", label: t.nutrition, isRoute: true },
+    { href: "/#packages", label: t.packages, isRoute: false },
   ];
+
+  const isActive = (href: string, isRoute: boolean) => {
+    if (!isRoute) return false;
+    if (href === "/") return pathname === "/";
+    return pathname.startsWith(href);
+  };
 
   return (
     <>
       <header className="navbar">
         <div className="container navbar-inner">
-          <a href="#top" className="brand-mark" id="nav-brand-logo">
+          <Link href="/" className="brand-mark" id="nav-brand-logo">
             <span className="brand-mark-top">
               <strong>SON</strong> WELLNESS
             </span>
             <span className="brand-mark-sub">SLEEP WITH SON</span>
-          </a>
+          </Link>
 
           <nav aria-label="Main navigation">
             <ul className="nav-links">
-              {links.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className="nav-link">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+              {links.map((item) => {
+                const active = isActive(item.href, item.isRoute);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className={`nav-link ${active ? "active" : ""}`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -63,7 +74,7 @@ export default function Navbar({
                   id={`lang-btn-${item.code}`}
                   type="button"
                   className={`lang-btn ${locale === item.code ? "active" : ""}`}
-                  onClick={() => onLocaleChange(item.code)}
+                  onClick={() => setLocale(item.code)}
                 >
                   {item.label}
                 </button>
@@ -94,17 +105,21 @@ export default function Navbar({
       </header>
 
       <div className={`mobile-drawer ${menuOpen ? "open" : ""}`}>
-        {links.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className="mobile-drawer-link"
-            onClick={() => setMenuOpen(false)}
-          >
-            <span>{item.label}</span>
-            <ChevronRight size={16} style={{ color: "var(--gold)" }} />
-          </a>
-        ))}
+        {links.map((item) => {
+          const active = isActive(item.href, item.isRoute);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="mobile-drawer-link"
+              style={active ? { color: "var(--gold-light)", fontWeight: 600 } : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              <span>{item.label}</span>
+              <ChevronRight size={16} style={{ color: "var(--gold)" }} />
+            </Link>
+          );
+        })}
         <button
           id="mobile-reserve-btn"
           type="button"
