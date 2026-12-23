@@ -82,7 +82,7 @@ const LAB_COPY: Record<
   th: {
     backHome: "กลับหน้าแรก",
     kicker: "INTERACTIVE SANCTUARY · SON SLEEP LAB",
-    titleThin: "ห้องปฏิบัติการ",
+    titleThin: "ห้องปฏิบัติการ ",
     titleBold: "ฝึกการนอนกับพี่สน",
     lead: "ทดลองใช้งานฟีเจอร์หลักของ SON Sleep AI ได้จริงทันที ทั้งโหมดจำลองเชื่อมต่อ Smartwatch / อุปกรณ์สุขภาพ สตูดิโอฝึกหายใจพร้อมเสียงขันทิเบต และแผนปรับการนอน 7 วันที่คุณติ๊กติดตามผลได้ทุกคืน",
     jumpWearable: "1. เชื่อม Smartwatch (Demo)",
